@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from "./ArrowIcon.astro";
 import WpImage from "./WpImage.astro";
 import "flickity/css/flickity.css";
 import "flickity-fade/flickity-fade.css";
@@ -135,10 +136,10 @@ const hasPosts = postsWithImages.length > 0;
           {posts.length > 1 && (
             <nav class="recent-work-slider-nav">
               <button type="button" class="button button--link button--prev" aria-label="Previous work">
-                <span aria-hidden="true">←</span> <span class="recent-work-slider-nav-label">Prev</span>
+                <ArrowIcon direction="left" /> <span class="recent-work-slider-nav-label">Prev</span>
               </button>
               <button type="button" class="button button--link button--next" aria-label="Next work">
-                <span class="recent-work-slider-nav-label">Next</span> <span aria-hidden="true">→</span>
+                <span class="recent-work-slider-nav-label">Next</span> <ArrowIcon />
               </button>
             </nav>
           )}

@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from "../components/ArrowIcon.astro";
 import Layout from "../layouts/WebsiteChecker.astro";
 import { Picture } from "astro:assets";
 import Logo from "../assets/website-checker-logo.svg";
@@ -155,7 +156,8 @@ const checks = [
                 type="submit"
                 data-scan-button
               >
-                Check my website
+                <span data-scan-label>Check my website</span>
+                <ArrowIcon direction="up-right" />
               </button>
             </div>
             <p class="checker-small">
@@ -183,7 +185,7 @@ const checks = [
             data-checker-booking
             hidden
           >
-            Book a meeting with Kelp ↗
+            Book a meeting with Kelp <ArrowIcon direction="up-right" />
           </a>
           <noscript>
             <p>

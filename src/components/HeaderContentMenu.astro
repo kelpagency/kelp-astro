@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from "./ArrowIcon.astro";
 import { toJetpackImageUrl } from "../lib/jetpack";
 import { fetchWpJsonCached } from "../lib/wp";
 import { toPlainText } from "../lib/sanitize";
@@ -67,10 +68,7 @@ const srcset =
             <span>
               <strong>
                 {title}
-                <span class="nav-card-arrow" aria-hidden="true">
-                  {" "}
-                  →
-                </span>
+                {" "}<ArrowIcon class="nav-card-arrow" />
               </strong>
               <small>{description}</small>
             </span>
@@ -96,7 +94,7 @@ const srcset =
         )}
         <strong>
           {toPlainText(post.title?.rendered ?? "")}{" "}
-          <span aria-hidden="true">→</span>
+          <ArrowIcon />
         </strong>
       </a>
     </li>

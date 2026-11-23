@@ -5,6 +5,7 @@ function initChecker() {
   if (!form || form.dataset.initialized) return;
   form.dataset.initialized = 'true';
   const button = form.querySelector<HTMLButtonElement>('[data-scan-button]')!;
+  const buttonLabel = button.querySelector<HTMLElement>('[data-scan-label]')!;
   const message = form.querySelector<HTMLElement>('[data-checker-message]')!;
   const usage = form.querySelector<HTMLElement>('[data-checker-usage]')!;
   const booking = form.querySelector<HTMLElement>('[data-checker-booking]')!;
@@ -34,7 +35,7 @@ function initChecker() {
     intro.textContent = step === 1 ? 'Enter the website you’d like us to check.' : 'Add your details to start your website check.';
     selectedUrl.hidden = step !== 2;
     selectedUrl.textContent = `Website: ${urlInput.value}`;
-    button.textContent = step === 1 ? 'Continue' : available ? 'Check my website' : 'Request a website review';
+    buttonLabel.textContent = step === 1 ? 'Continue' : available ? 'Check my website' : 'Request a website review';
   }
 
   function websiteUrl() {

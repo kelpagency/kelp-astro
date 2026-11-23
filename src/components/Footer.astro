@@ -158,6 +158,8 @@
       padding: 0 0 3rem 0;
     }
     .top {
+      --button-hover-bg: var(--light-green);
+      --button-hover-color: var(--black);
       background: var(--purple);
       padding-top: 8rem;
       @media (max-width: 767px) {
@@ -178,13 +180,6 @@
           max-width: 550px;
           margin: 2rem auto;
           line-height: 1.4;
-        }
-        .button {
-          &:hover,
-          &:focus {
-            background: var(--green);
-            color: var(--black);
-          }
         }
       }
       svg {

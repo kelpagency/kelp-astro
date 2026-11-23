@@ -12,8 +12,8 @@
 	border: 2px solid transparent;
 	&:hover,
 	&:focus {
-		background-color: var(--purple);
-		color: white;
+		background-color: var(--button-hover-bg, var(--purple));
+		color: var(--button-hover-color, white);
 		cursor: pointer;
 	}
 	&--green {

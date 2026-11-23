@@ -223,8 +223,9 @@
     font-size: 14px;
     font-weight: 900;
     border-radius: 0;
-    &:hover:not(:disabled) {
-      background: #f1f2ed;
+    &:is(:hover, :focus-visible):not(:disabled) {
+      background: var(--purple);
+      color: white;
     }
   }
   &__reset {
@@ -457,18 +458,11 @@
   &__svg {
     background: white;
     color: #0d1726;
-    &:hover {
-      background: white !important;
-      color: #0d1726 !important;
-    }
   }
   &__copy {
     width: 100%;
     margin-top: 12px;
     min-height: 44px;
-    &:hover:not(:disabled) {
-      background: #ffffffa6;
-    }
   }
   &__preview-inner > .qr-maker__help {
     margin-top: 16px;

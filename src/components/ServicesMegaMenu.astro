@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from "./ArrowIcon.astro";
 import DesignIcon from "../assets/images/services/menu-design.svg";
 import WebsitesIcon from "../assets/images/services/menu-websites.svg";
 import MarketingIcon from "../assets/images/services/menu-marketing.svg";
@@ -59,10 +60,7 @@ const groups = [
         <span>
           <strong>
             {title}
-            <span class="nav-card-arrow" aria-hidden="true">
-              {" "}
-              →
-            </span>
+            {" "}<ArrowIcon class="nav-card-arrow" />
           </strong>
           <small>{description}</small>
         </span>
@@ -71,7 +69,7 @@ const groups = [
   ))}
   <li class="nav-panel-footer">
     <a href="/services/" data-astro-prefetch>
-      View All Services <span aria-hidden="true">→</span>
+      View All Services <ArrowIcon />
     </a>
   </li>
 </ul>

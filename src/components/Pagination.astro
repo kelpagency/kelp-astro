@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from "./ArrowIcon.astro";
 import { getBlogPageUrl } from "../lib/blog";
 
 interface Props {
@@ -25,7 +26,7 @@ const pages = Array.from(
         href={getBlogPageUrl(baseUrl, currentPage - 1)}
         rel="prev"
       >
-        ← Previous
+        <ArrowIcon direction="left" /> Previous
       </a>
     )}
     <ul>
@@ -62,7 +63,7 @@ const pages = Array.from(
         href={getBlogPageUrl(baseUrl, currentPage + 1)}
         rel="next"
       >
-        Next →
+        Next <ArrowIcon />
       </a>
     )}
   </nav>

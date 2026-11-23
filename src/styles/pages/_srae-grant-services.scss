@@ -258,10 +258,15 @@
   }
 }
 
-.srae-proof {
+.srae-proof,
+.srae-cta {
+  --button-hover-bg: var(--white);
+  --button-hover-color: var(--black);
   background: var(--purple);
   color: white;
+}
 
+.srae-proof {
   .srae-kicker {
     color: var(--light-green);
   }
@@ -312,8 +317,6 @@
 
 .srae-cta {
   padding-bottom: 0;
-  background: var(--purple);
-  color: white;
   text-align: center;
 
   .wrapper {

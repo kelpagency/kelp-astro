@@ -317,10 +317,6 @@
   .checker-lead-grid .button {
     padding-inline: 28px;
     white-space: nowrap;
-    &::after {
-      content: "↗";
-      font-size: 1.2em;
-    }
   }
   .checker-form-actions {
     margin-top: 13px;
