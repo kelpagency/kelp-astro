@@ -182,15 +182,26 @@
   background: var(--black);
 
   li {
+    display: grid;
     min-height: 14.25rem;
+  }
+
+  a {
     padding: 1.5rem;
     background: var(--white);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
   }
 
   h3 {
     margin-top: 1.25rem;
     font-size: 1.25rem;
     line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: .18em;
   }
 
   p {
@@ -370,6 +381,9 @@
     li:nth-child(n) {
       grid-column: auto;
       min-height: 0;
+    }
+
+    a {
       padding: 1rem;
     }
 

@@ -33,11 +33,46 @@ const websiteBenefits = [
   { title: "Be ready for what’s next.", detail: "Structured information, search and AI readiness, and a clean technical foundation that can evolve." },
 ];
 const aiCapabilities = [
-  { title: "Integrate", detail: "Connect tools and information.", image: integrate, width: 103, animation: "ai-integrations" },
-  { title: "Assist", detail: "Help customers or internal teams.", image: assist, width: 89, animation: "ai-chatbots" },
-  { title: "Automate", detail: "Reduce repetitive work.", image: automate, width: 92, animation: "ai-automation" },
-  { title: "Sell", detail: "Improve ecommerce experiences.", image: sell, width: 91, animation: "ai-ecommerce" },
-  { title: "Get discovered", detail: "Strengthen search and AI visibility.", image: getDiscovered, width: 99, animation: "ai-search-optimization" },
+  {
+    title: "Integrate",
+    detail: "Connect tools and information.",
+    href: "/services/ai-integrations/",
+    image: integrate,
+    width: 103,
+    animation: "ai-integrations",
+  },
+  {
+    title: "Assist",
+    detail: "Help customers or internal teams.",
+    href: "/services/ai-chatbots-agents/",
+    image: assist,
+    width: 89,
+    animation: "ai-chatbots",
+  },
+  {
+    title: "Automate",
+    detail: "Reduce repetitive work.",
+    href: "/services/ai-automation/",
+    image: automate,
+    width: 92,
+    animation: "ai-automation",
+  },
+  {
+    title: "Sell",
+    detail: "Improve ecommerce experiences.",
+    href: "/services/ai-ecommerce/",
+    image: sell,
+    width: 91,
+    animation: "ai-ecommerce",
+  },
+  {
+    title: "Get discovered",
+    detail: "Strengthen search and AI visibility.",
+    href: "/services/ai-search-optimization/",
+    image: getDiscovered,
+    width: 99,
+    animation: "ai-search-optimization",
+  },
 ];
 const starterIncluded = [
   { title: "Logo + Brand Style Sheet", detail: "custom logo, colors, fonts, on a single sheet guide" },
@@ -125,14 +160,16 @@ const schema = [buildServiceSchema({ name: "Local Business Website Package", des
           <h2 id="lp-ai-title">What else could AI do for your business?</h2>
         </header>
         <ul class="lp-ai-capabilities" role="list" data-lg-reveal="fade">
-          {aiCapabilities.map(({ title, detail, image, width, animation }) => (
+          {aiCapabilities.map(({ title, detail, href, image, width, animation }) => (
             <li>
-              <div class="lp-ai-illustration" aria-hidden="true">
-                <div class="lp-ai-animation" data-lg-lottie={`/animations/${animation}.json`} data-lg-lottie-lazy="true"></div>
-                <img src={image.src} width={width} height="80" alt="" loading="lazy" decoding="async" />
-              </div>
-              <h3>{title}</h3>
-              <p>{detail}</p>
+              <a href={href}>
+                <div class="lp-ai-illustration" aria-hidden="true">
+                  <div class="lp-ai-animation" data-lg-lottie={`/animations/${animation}.json`} data-lg-lottie-lazy="true"></div>
+                  <img src={image.src} width={width} height="80" alt="" loading="lazy" decoding="async" />
+                </div>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </a>
             </li>
           ))}
         </ul>
