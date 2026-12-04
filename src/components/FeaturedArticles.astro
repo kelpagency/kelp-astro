@@ -1,14 +1,27 @@
 ---
 import { toJetpackImageUrl } from "../lib/jetpack";
-import { fetchWpCollectionRequired, fetchWpJson } from "../lib/wp";
+import { fetchWpCollectionRequired, fetchWpJsonCached } from "../lib/wp";
 import { isVisibleBlogCategory } from "../lib/blog";
 import BlogPostMeta from "./BlogPostMeta.astro";
 import { sanitizeTitleHtml, toPlainText } from "../lib/sanitize";
+
+type TaxonomyFilter = number | string | readonly (number | string)[];
+
+interface Props {
+  category?: TaxonomyFilter | null;
+  tag?: TaxonomyFilter | null;
+  author?: number | string | null;
+  slugs?: readonly string[];
+  heading?: string;
+  limit?: number;
+  showAll?: boolean;
+}
 
 const {
   category = null,
   tag = null,
   author = null,
+  slugs = [],
   heading = "Featured Articles",
   limit = 3,
   showAll = false,
@@ -39,28 +52,32 @@ const normalizedIds = Array.isArray(taxonomyInput)
 const taxonomyParam = normalizedIds.join(",");
 const candidateLimit = hasTagFilter ? 50 : limit * 2;
 
-const filterParam = hasAuthorFilter
-  ? `author=${encodeURIComponent(String(author))}`
-  : `${taxonomyType}=${taxonomyParam}`;
+const filterParam = slugs.length
+  ? `slug=${encodeURIComponent(slugs.join(","))}`
+  : hasAuthorFilter
+    ? `author=${encodeURIComponent(String(author))}`
+    : `${taxonomyType}=${taxonomyParam}`;
 
 const postsPath = `/posts?${filterParam}&_embed`;
 const posts = showAll
   ? await fetchWpCollectionRequired<Record<string, any>>(postsPath)
-  : await fetchWpJson(
-      `${postsPath}&per_page=${candidateLimit}`,
+  : await fetchWpJsonCached(
+      `${postsPath}&per_page=${slugs.length || candidateLimit}`,
       [] as Record<string, any>[],
     );
 const requestedTagIds = new Set(normalizedIds.map(String));
-const rankedPosts = hasTagFilter
-  ? posts.toSorted((a, b) => {
-      const getSharedTagCount = (post: Record<string, any>) =>
-        (post.tags ?? []).filter((tagId: number | string) =>
-          requestedTagIds.has(String(tagId)),
-        ).length;
+const rankedPosts = slugs.length
+  ? slugs.flatMap((slug) => posts.filter((post) => post.slug === slug))
+  : hasTagFilter
+    ? posts.toSorted((a, b) => {
+        const getSharedTagCount = (post: Record<string, any>) =>
+          (post.tags ?? []).filter((tagId: number | string) =>
+            requestedTagIds.has(String(tagId)),
+          ).length;
 
-      return getSharedTagCount(b) - getSharedTagCount(a);
-    })
-  : posts;
+        return getSharedTagCount(b) - getSharedTagCount(a);
+      })
+    : posts;
 const displayedPosts = showAll ? rankedPosts : rankedPosts.slice(0, limit);
 const getMainCategoryName = (post: Record<string, any>) => {
   const terms = (post._embedded?.["wp:term"]?.[0] ?? []) as Array<

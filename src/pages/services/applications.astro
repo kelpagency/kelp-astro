@@ -149,8 +149,15 @@ import "../../styles/pages/_services-list.scss";
       </p>
     </div>
 
-    <ServicesRelatedWork tag={75} />
+    <ServicesRelatedWork slugs={["unprofitable", "beverlin-hills-quality-goods"]} />
   </div>
 
-  <FeaturedArticles />
+  <FeaturedArticles
+    slugs={[
+      "custom-product-configurators-when-an-app-is-no-longer-enough",
+      "what-should-sync-between-your-ecommerce-store-and-erp",
+      "how-to-connect-ecommerce-pos-and-inventory-without-overselling-products",
+    ]}
+    heading="Related Articles"
+  />
 </Layout>

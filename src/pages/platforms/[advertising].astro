@@ -1,5 +1,7 @@
 ---
 import Layout from "../../Base.astro";
+import FeaturedArticles from "../../components/FeaturedArticles.astro";
+import ServicesRelatedWork from "../../components/ServicesRelatedWork.astro";
 import SimpleHero from "../../components/SimpleHero.astro";
 import { advertisingPlatforms } from "../../lib/advertisingPlatforms";
 import "../../styles/pages/_services-list.scss";
@@ -12,6 +14,27 @@ export function getStaticPaths() {
 }
 
 const { platform } = Astro.props;
+const searchArticles = [
+  "how-to-stop-wasting-money-on-google-ads",
+  "how-to-set-up-microsoft-ads",
+  "free-website-conversion-checker-tool",
+];
+const campaignArticles = [
+  "how-to-create-marketing-personas",
+  "how-to-craft-your-brand-messaging",
+  "free-website-conversion-checker-tool",
+];
+const platformArticles: Record<string, string[]> = {
+  "google-ads": searchArticles,
+  "microsoft-ads": [searchArticles[1], searchArticles[0], searchArticles[2]],
+  "meta-ads": ["facebook-domain-verification-why-you-need-to-do-it", ...campaignArticles.slice(0, 2)],
+  "youtube-ads": ["the-basics-of-good-lighting", ...campaignArticles.slice(0, 2)],
+  "chatgpt-ads": [
+    "how-to-set-up-chatgpt-ads",
+    "how-to-appear-in-chatgpt-search-results",
+    "free-website-conversion-checker-tool",
+  ],
+};
 ---
 
 <Layout
@@ -42,7 +65,12 @@ const { platform } = Astro.props;
           <a href="/platforms/#advertising-platforms">Explore all advertising platforms</a>
         </p>
       </div>
+      <ServicesRelatedWork slugs={["lowman-law-firm", "elev8-fun", "a-new-generation"]} />
     </section>
+    <FeaturedArticles
+      slugs={platformArticles[platform.slug] ?? campaignArticles}
+      heading="Related Articles"
+    />
   </article>
 </Layout>
 

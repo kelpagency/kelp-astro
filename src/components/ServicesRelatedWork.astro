@@ -1,6 +1,6 @@
 ---
 import WpImage from "./WpImage.astro";
-import { fetchWpJson } from "../lib/wp";
+import { fetchWpJsonCached } from "../lib/wp";
 import { sanitizeTitleHtml, toPlainText } from "../lib/sanitize";
 
 type WorkPost = Record<string, any> & {
@@ -10,23 +10,37 @@ type WorkPost = Record<string, any> & {
   title: { rendered: string };
 };
 
-const { perPage = 3, tag = 65 } = Astro.props;
+interface Props {
+  perPage?: number;
+  tag?: number | string;
+  slugs?: readonly string[];
+}
 
-const posts = await fetchWpJson(
-  `/work?per_page=${perPage}&tags=${tag}`,
+const { perPage = 3, tag = 65, slugs = [] } = Astro.props;
+const filter = slugs.length
+  ? `slug=${encodeURIComponent(slugs.join(","))}`
+  : `tags=${tag}`;
+
+const posts = await fetchWpJsonCached(
+  `/work?per_page=${slugs.length || perPage}&${filter}`,
   [] as WorkPost[],
 );
+const selectedPosts = slugs.length
+  ? slugs
+      .flatMap((slug) => posts.filter((post) => post.slug === slug))
+      .slice(0, perPage)
+  : posts;
 
 // Resolve ACF hero image IDs → URLs
 const resolvedPosts: Array<WorkPost & { heroImageUrl: string | null }> =
   await Promise.all(
-    posts.map(async (post: WorkPost) => {
+    selectedPosts.map(async (post: WorkPost) => {
       let heroImageUrl = null;
 
       // if ACF hero image exists
       if (post?.acf?.hero?.image) {
         try {
-          const media = await fetchWpJson(
+          const media = await fetchWpJsonCached(
             `/media/${post.acf.hero.image}`,
             null as Record<string, any> | null,
           );

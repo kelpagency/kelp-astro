@@ -99,7 +99,14 @@ import "../../styles/pages/_services-list.scss";
         </a>
       </p>
     </div>
-    <ServicesRelatedWork tag={80} />
+    <ServicesRelatedWork slugs={["lowman-law-firm", "elev8-fun", "artisan-talent"]} />
   </div>
-  <FeaturedArticles />
+  <FeaturedArticles
+    slugs={[
+      "why-you-should-be-using-a-local-agency",
+      "how-to-complete-a-brand-audit",
+      "free-website-conversion-checker-tool",
+    ]}
+    heading="Related Articles"
+  />
 </Layout>

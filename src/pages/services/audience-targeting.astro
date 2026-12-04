@@ -84,7 +84,14 @@ import "../../styles/pages/_services-list.scss";
         </a>
       </p>
     </div>
-    <ServicesRelatedWork tag={77} />
+    <ServicesRelatedWork slugs={["lowman-law-firm", "elev8-fun", "a-new-generation"]} />
   </div>
-  <FeaturedArticles />
+  <FeaturedArticles
+    slugs={[
+      "how-to-create-marketing-personas",
+      "how-to-do-a-competitive-analysis",
+      "how-to-craft-your-brand-messaging",
+    ]}
+    heading="Related Articles"
+  />
 </Layout>

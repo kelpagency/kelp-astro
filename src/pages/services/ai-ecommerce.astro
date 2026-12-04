@@ -2,6 +2,7 @@
 import Layout from "../../Base.astro";
 import SimpleHero from "../../components/SimpleHero.astro";
 import FeaturedArticles from "../../components/FeaturedArticles.astro";
+import ServicesRelatedWork from "../../components/ServicesRelatedWork.astro";
 import "../../styles/pages/_services-list.scss";
 ---
 
@@ -99,6 +100,14 @@ import "../../styles/pages/_services-list.scss";
         </a>
       </p>
     </div>
+    <ServicesRelatedWork tag={84} />
   </section>
-  <FeaturedArticles />
+  <FeaturedArticles
+    slugs={[
+      "what-happens-when-ai-shops-for-your-customers",
+      "is-your-product-catalog-ready-for-ai-shopping-a-merchant-checklist",
+      "how-to-track-sales-from-ai-shopping-channels",
+    ]}
+    heading="Related Articles"
+  />
 </Layout>

@@ -1,5 +1,7 @@
 ---
 import Layout from "../../Base.astro";
+import FeaturedArticles from "../../components/FeaturedArticles.astro";
+import ServicesRelatedWork from "../../components/ServicesRelatedWork.astro";
 import SimpleHero from "../../components/SimpleHero.astro";
 import "../../styles/pages/_services-list.scss";
 ---
@@ -121,7 +123,16 @@ import "../../styles/pages/_services-list.scss";
           </a>
         </p>
       </div>
+      <ServicesRelatedWork slugs={["unprofitable"]} />
     </section>
+    <FeaturedArticles
+      slugs={[
+        "shopify-woocommerce-or-headless-which-fits-a-complex-product-workflow",
+        "ecommerce-redesign-or-system-rebuild-how-to-tell-which-problem-you-have",
+        "what-should-sync-between-your-ecommerce-store-and-erp",
+      ]}
+      heading="Related Articles"
+    />
   </article>
 </Layout>
 

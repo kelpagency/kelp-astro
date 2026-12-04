@@ -1,6 +1,8 @@
 ---
 import Layout from "../../../Base.astro";
 import SimpleHero from "../../../components/SimpleHero.astro";
+import FeaturedArticles from "../../../components/FeaturedArticles.astro";
+import ServicesRelatedWork from "../../../components/ServicesRelatedWork.astro";
 import { Picture } from "astro:assets";
 import digitalMarketingFront from "../../../assets/images/services/digital-marketing-front.png";
 import digitalMarketingMiddle from "../../../assets/images/services/digital-marketing-middle.png";
@@ -241,7 +243,16 @@ import "../../../styles/pages/_services-list.scss";
         </a>
       </p>
     </div>
+    <ServicesRelatedWork slugs={["lowman-law-firm", "elev8-fun", "a-new-generation"]} />
   </section>
+  <FeaturedArticles
+    slugs={[
+      "how-to-stop-wasting-money-on-google-ads",
+      "how-to-set-up-microsoft-ads",
+      "free-website-conversion-checker-tool",
+    ]}
+    heading="Related Articles"
+  />
 </Layout>
 <style lang="scss">
   .service-list {

@@ -2,6 +2,7 @@
 import Layout from "../../Base.astro";
 import SimpleHero from "../../components/SimpleHero.astro";
 import FeaturedArticles from "../../components/FeaturedArticles.astro";
+import ServicesRelatedWork from "../../components/ServicesRelatedWork.astro";
 import "../../styles/pages/_services-list.scss";
 ---
 
@@ -86,6 +87,14 @@ import "../../styles/pages/_services-list.scss";
         </a>
       </p>
     </div>
+    <ServicesRelatedWork tag={114} />
   </section>
-  <FeaturedArticles />
+  <FeaturedArticles
+    slugs={[
+      "what-happens-when-ai-shops-for-your-customers",
+      "how-do-products-show-up-in-chatgpt-and-other-ai-shopping-results",
+      "free-ai-search-readiness-checker-tool",
+    ]}
+    heading="Related Articles"
+  />
 </Layout>

@@ -172,9 +172,16 @@ import "../../styles/pages/_services-list.scss";
         </a>
       </p>
     </div>
-    <ServicesRelatedWork tag={85} />
+    <ServicesRelatedWork slugs={["us-labels", "hivis-supply"]} />
   </div>
-  <FeaturedArticles />
+  <FeaturedArticles
+    slugs={[
+      "improving-your-design-and-conversion-with-contrast",
+      "the-psychology-of-color-and-what-it-means-for-your-brand",
+      "how-to-create-a-brand-identity-with-toolkit",
+    ]}
+    heading="Related Articles"
+  />
 </Layout>
 
 <style lang="scss" is:global>
