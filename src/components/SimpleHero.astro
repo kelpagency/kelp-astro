@@ -48,22 +48,18 @@ if (lottieFile) {
 
 <section class={cssClasses}>
   <div class={wrapper}>
-    {
-      lottieFile && (
-        <div
-          data-lg-lottie={`/animations/${lottieFile}`}
-          data-lg-lottie-autoplay="true"
-          data-lg-lottie-loop="true"
-        />
-      )
-    }
-    {
-      tagline && (
-        <p class="simple-hero-tagline" data-lg-reveal="fade">
-          {tagline}
-        </p>
-      )
-    }
+    {lottieFile && (
+      <div
+        data-lg-lottie={`/animations/${lottieFile}`}
+        data-lg-lottie-autoplay="true"
+        data-lg-lottie-loop="true"
+      />
+    )}
+    {tagline && (
+      <p class="simple-hero-tagline" data-lg-reveal="fade">
+        {tagline}
+      </p>
+    )}
     <h1
       transition:name={toPlainText(title)}
       data-lg-reveal="fade"
@@ -71,8 +67,13 @@ if (lottieFile) {
       class="simple-hero-h1"
       set:html={sanitizeTitleHtml(title)}
     />
-    {
-      description && (
+    <div
+      class:list={[
+        "simple-hero-copy",
+        { "simple-hero-copy--actions": Astro.slots.has("actions") },
+      ]}
+    >
+      {description && (
         <p
           data-lg-reveal="fade"
           data-lg-reveal-delay=".1"
@@ -80,48 +81,42 @@ if (lottieFile) {
         >
           {description}
         </p>
-      )
-    }
-    {
-      mediaFront && mediaBack && (
-        <div
-          class="simple-hero-media"
-          data-lg-reveal="fade"
-          data-lg-reveal-stagger=".1"
-        >
-          <Picture
-            src={mediaBack}
-            alt=""
-            loading="eager"
-            fetchpriority="high"
-          />
-          {mediaMiddle && (
-            <div data-lg-parallax data-lg-parallax-amplitude="0.3">
-              <Picture
-                src={mediaMiddle}
-                alt=""
-                loading="eager"
-                fetchpriority="high"
-              />
-            </div>
-          )}
-          <div
-            data-lg-parallax
-            data-lg-parallax-amplitude="0.15"
-            data-lg-parallax-anchor="bottom"
-          >
+      )}
+      <slot name="actions" />
+    </div>
+    {mediaFront && mediaBack && (
+      <div
+        class="simple-hero-media"
+        data-lg-reveal="fade"
+        data-lg-reveal-stagger=".1"
+      >
+        <Picture src={mediaBack} alt="" loading="eager" fetchpriority="high" />
+        {mediaMiddle && (
+          <div data-lg-parallax data-lg-parallax-amplitude="0.3">
             <Picture
-              src={mediaFront}
-              width={mediaFrontWidth}
-              height={mediaFrontHeight}
+              src={mediaMiddle}
               alt=""
               loading="eager"
               fetchpriority="high"
             />
           </div>
+        )}
+        <div
+          data-lg-parallax
+          data-lg-parallax-amplitude="0.15"
+          data-lg-parallax-anchor="bottom"
+        >
+          <Picture
+            src={mediaFront}
+            width={mediaFrontWidth}
+            height={mediaFrontHeight}
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
-      )
-    }
+      </div>
+    )}
   </div>
 </section>
 
@@ -195,6 +190,23 @@ if (lottieFile) {
     }
     &-h1 {
       grid-column: 1;
+    }
+    &-copy {
+      display: contents;
+
+      &--actions {
+        display: block;
+        grid-column: 2;
+        padding-bottom: 1rem;
+
+        .simple-hero-description {
+          margin-bottom: 1.25rem;
+        }
+
+        .simple-hero--media & {
+          grid-column: 1;
+        }
+      }
     }
     &-description {
       grid-column: 2;

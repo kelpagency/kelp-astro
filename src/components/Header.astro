@@ -899,7 +899,11 @@ const contactActive = pathname === "/contact/";
               closeAllSubmenus();
               item.classList.add("is-open");
               link.setAttribute("aria-expanded", "true");
-              submenu.style.maxHeight = `${submenu.scrollHeight}px`;
+              submenu.style.maxHeight = submenu.classList.contains(
+                "platforms-panel",
+              )
+                ? ""
+                : `${submenu.scrollHeight}px`;
             }
           },
           { signal },

@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+import wordpressLogo from "../assets/wordpress.png";
+import WooCommerceIcon from "../assets/woocommerce.svg";
+import HubSpotIcon from "../assets/hubspot.svg";
+import ShopifyIcon from "../assets/shopify.svg";
+import "../styles/pages/_platform-directory.scss";
+---
+
+<section aria-labelledby="website-platforms">
+  <header class="platform-section-heading">
+    <div class="wrapper">
+      <h2 id="website-platforms">Website Platforms</h2>
+    </div>
+  </header>
+  <div class="wrapper platform-directory">
+    <!-- WordPress + Woo -->
+    <div class="platform">
+      <div class="platform-logo">
+        <Image
+          src={wordpressLogo}
+          alt="WordPress logo"
+          loading="lazy"
+          decoding="async"
+        />
+        +
+        <WooCommerceIcon />
+      </div>
+
+      <div class="platform-text">
+        <h3>WordPress &amp; WooCommerce</h3>
+        <p>
+          We love building custom WordPress themes and plugins with a clear
+          purpose. WordPress can be an incredibly powerful
+          platform&thinsp;—&thinsp;as long as you respect its ecosystem and use
+          it the way it was designed. We’ve embraced the Gutenberg editor and
+          gone all-in on block-based themes.
+          <a href="https://woocommerce.com/posts/the-wooexpert-awards-americas-2023/">
+            Automattic recognized our work
+          </a>{" "}
+          with <strong>The Innovator Award in 2023</strong>.
+        </p>
+        <a href="/platforms/wordpress/" class="squiggle">
+          Learn more about WordPress &amp; WooCommerce
+        </a>
+      </div>
+    </div>
+
+    <!-- HubSpot -->
+    <div class="platform">
+      <div class="platform-logo">
+        <HubSpotIcon />
+      </div>
+
+      <div class="platform-text">
+        <h3>HubSpot</h3>
+        <p>
+          HubSpot CMS gives marketers a powerful platform to grow
+          with&thinsp;—&thinsp;but it can also be overwhelming if modules aren’t
+          built with usability and flexibility in mind. We’ve solved that
+          problem with award-winning themes focused on simplicity, scalability,
+          and real-world marketing workflows. In fact, we have{" "}
+          <a href="https://ecosystem.hubspot.com/marketplace/website?eco_providers=Kelp%20Creative%20Agency">
+            two themes in the HubSpot Marketplace
+          </a>
+          , both of which <strong>won HubSpot awards</strong> in
+          <a href="https://hubspot.devpost.com/updates/19595-and-the-hubspot-cms-themes-challenge-winners-are">
+            The CMS Themes Challenge
+          </a>
+          .
+        </p>
+        <a href="/platforms/hubspot/" class="squiggle">
+          Learn more about HubSpot
+        </a>
+      </div>
+    </div>
+
+    <!-- Headless -->
+    <div class="platform">
+      <div class="platform-logo platform-logo--headless" aria-hidden="true">
+        <span class="platform-badge">Headless</span>
+      </div>
+
+      <div class="platform-text">
+        <h3>Headless</h3>
+        <p>
+          Headless builds let content, commerce, and presentation live in the
+          right places. We use them when a project needs complete control over
+          the user experience, better performance, or a more flexible frontend
+          that can work with any API-backed platform or CMS.
+        </p>
+        <a href="/platforms/headless/" class="squiggle">
+          Learn more about Headless
+        </a>
+      </div>
+    </div>
+
+    <!-- Shopify -->
+    <div class="platform">
+      <div class="platform-logo">
+        <ShopifyIcon />
+      </div>
+
+      <div class="platform-text">
+        <h3>Shopify</h3>
+        <p>
+          Shopify stores can be built in two powerful ways: using traditional
+          Liquid themes or with Hydrogen for a fully headless
+          experience&thinsp;—&thinsp;and we’re experts at both. Whether you’re
+          launching a high-performing storefront with advanced functionality or
+          building a scalable headless experience that connects across multiple
+          sales channels, we create Shopify sites that are{" "}
+          <strong>designed to sell and built to grow</strong>.
+        </p>
+        <a href="/platforms/shopify/" class="squiggle">
+          Learn more about Shopify
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

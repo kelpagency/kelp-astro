@@ -3,6 +3,7 @@ import Layout from "../../Base.astro";
 import SimpleHero from "../../components/SimpleHero.astro";
 import FeaturedArticles from "../../components/FeaturedArticles.astro";
 import ServicesRelatedWork from "../../components/ServicesRelatedWork.astro";
+import { advertisingPlatforms } from "../../lib/advertisingPlatforms";
 import "../../styles/pages/_services-list.scss";
 ---
 
@@ -37,11 +38,11 @@ import "../../styles/pages/_services-list.scss";
       </p>
       <h2>Platforms we work with</h2>
       <ul>
-        <li>Facebook</li>
-        <li>Twitter</li>
-        <li>Instagram</li>
-        <li>LinkedIn</li>
-        <li>Google Ads</li>
+        {advertisingPlatforms.map((platform) => (
+          <li>
+            <a href={platform.href}>{platform.name}</a>
+          </li>
+        ))}
       </ul>
       <h2>Start with the Buying Question</h2>
       <p>
@@ -55,8 +56,9 @@ import "../../styles/pages/_services-list.scss";
         We review search terms or audience signals, spend, conversion paths, and
         lead quality. If traffic is relevant but actions are weak, the landing
         page may need work. If leads arrive but do not fit, the offer or
-        targeting may be wrong. Our <a href="/work/elev8-fun/">Elev8 Fun</a> work combined paid social with
-        design, campaigns, web development, and ongoing support.
+        targeting may be wrong. Our <a href="/work/elev8-fun/">Elev8 Fun</a>{" "}
+        work combined paid social with design, campaigns, web development, and
+        ongoing support.
       </p>
       <p>
         Before increasing spend, scan your landing site with Kelp's free{" "}

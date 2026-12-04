@@ -1,0 +1,25 @@
+---
+import Layout from "../../Base.astro";
+import SimpleHero from "../../components/SimpleHero.astro";
+import WebsitePlatformDirectory from "../../components/WebsitePlatformDirectory.astro";
+---
+
+<Layout
+  title="Website Platforms | Kelp"
+  description="Explore the website platforms we build with, including WordPress, WooCommerce, HubSpot, Shopify, and custom API-driven websites."
+  darkHeader={true}
+>
+  <article>
+    <SimpleHero
+      title="Website <br><span style='margin-left: 1em;'>Platforms</span>"
+      description="Explore the tools we use to build websites, sell online, and connect your systems."
+      dark={true}
+    />
+    <WebsitePlatformDirectory />
+    <div class="wrapper platform-directory-actions">
+      <a class="button" href="/platforms/#advertising-platforms">
+        Explore Advertising Platforms
+      </a>
+    </div>
+  </article>
+</Layout>

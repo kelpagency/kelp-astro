@@ -1,158 +1,169 @@
 ---
-import Layout from '../../Base.astro';
-import SimpleHero from '../../components/SimpleHero.astro';
-import { Image } from 'astro:assets';
+import Layout from "../../Base.astro";
+import SimpleHero from "../../components/SimpleHero.astro";
+import WebsitePlatformDirectory from "../../components/WebsitePlatformDirectory.astro";
+import { advertisingPlatforms } from "../../lib/advertisingPlatforms";
 
-// ✅ PNG as responsive image
-import wordpressLogo from '../../assets/wordpress.png';
+import "../../styles/pages/_platform-directory.scss";
 
-// ✅ SVGs as components
-import WooCommerceIcon from '../../assets/woocommerce.svg';
-import HubSpotIcon from '../../assets/hubspot.svg';
-import ShopifyIcon from '../../assets/shopify.svg';
+const wordmarks = import.meta.glob<string>(
+  "../../assets/advertising/*-wordmark.svg",
+  {
+    eager: true,
+    query: "?url&no-inline",
+    import: "default",
+  },
+);
+const brandNames: Record<string, string> = {
+  "google-ads": "google",
+  "microsoft-ads": "microsoft",
+  "meta-ads": "meta",
+  "tiktok-ads": "tiktok",
+  "reddit-ads": "reddit",
+  "linkedin-ads": "linkedin",
+  "youtube-ads": "youtube",
+  "spotify-ads": "spotify",
+};
 ---
 
-<Layout title="Kelp's Preferred Platforms" description="Which platform fits your next website? Explore how Kelp builds with WordPress, WooCommerce, HubSpot, Shopify, and headless tools to support your goals." darkHeader={true}>
+<Layout
+  title="Website & Advertising Platforms | Kelp"
+  description="Explore the website, CMS, ecommerce, and advertising platforms Kelp works with."
+>
   <article>
     <SimpleHero
-      title="Our <br><span style='margin-left: 1em;'>Platforms</span>"
-      description="In addition to our expertise in the fundamentals of the web, we know the top platforms out there better than most. And we aren't just saying that — we've won awards from multiple platforms to prove it."
+      title="Our Platforms"
+      description="Explore the platforms we use to build websites, sell online, and reach people as they search, scroll, watch, and listen."
       dark={true}
-    />
-
-    <section class="wrapper">
-      <!-- WordPress + Woo -->
-      <div class="platform">
-        <div class="platform-logo">
-          <Image src={wordpressLogo} alt="WordPress logo" loading="lazy" decoding="async" />
-          +
-          <WooCommerceIcon />
+    >
+      <nav
+        slot="actions"
+        class="platform-jump"
+        aria-label="Platform categories"
+      >
+        <a class="button button--green" href="#website-platforms">
+          Website Platforms
+        </a>
+        <a class="button button--green" href="#advertising-platforms">
+          Advertising Platforms
+        </a>
+      </nav>
+    </SimpleHero>
+    <WebsitePlatformDirectory />
+    <section aria-labelledby="advertising-platforms">
+      <header class="platform-section-heading platform-section-heading--advertising">
+        <div class="wrapper">
+          <h2 id="advertising-platforms">Advertising Platforms</h2>
         </div>
-
-        <div class="platform-text">
-          <h2>WordPress &amp; WooCommerce</h2>
-          <p>
-            We love building custom WordPress themes and plugins with a clear purpose. WordPress can be an incredibly
-            powerful platform&thinsp;—&thinsp;as long as you respect its ecosystem and use it the way it was designed.
-            We’ve embraced the Gutenberg editor and gone all-in on block-based themes.
-            <a href="https://woocommerce.com/posts/the-wooexpert-awards-americas-2023/"
-              >Automattic recognized our work</a
-            > with <strong>The Innovator Award in 2023</strong>.
-          </p>
-          <a href="/platforms/wordpress/" class="squiggle">Learn more about WordPress &amp; WooCommerce</a>
-        </div>
-      </div>
-
-      <!-- HubSpot -->
-      <div class="platform">
-        <div class="platform-logo">
-          <HubSpotIcon />
-        </div>
-
-        <div class="platform-text">
-          <h2>HubSpot</h2>
-          <p>
-            HubSpot CMS gives marketers a powerful platform to grow with&thinsp;—&thinsp;but it can also be overwhelming
-            if modules aren’t built with usability and flexibility in mind. We’ve solved that problem with award-winning
-            themes focused on simplicity, scalability, and real-world marketing workflows. In fact, we have <a
-              href="https://ecosystem.hubspot.com/marketplace/website?eco_providers=Kelp%20Creative%20Agency"
-              >two themes in the HubSpot Marketplace</a
-            >, both of which <strong>won HubSpot awards</strong> in
-            <a href="https://hubspot.devpost.com/updates/19595-and-the-hubspot-cms-themes-challenge-winners-are"
-              >The CMS Themes Challenge</a
-            >.
-          </p>
-          <a href="/platforms/hubspot/" class="squiggle">Learn more about HubSpot</a>
-        </div>
-      </div>
-
-      <!-- Headless -->
-      <div class="platform">
-        <div class="platform-logo platform-logo--headless">
-          <span class="platform-badge">Headless</span>
-        </div>
-
-        <div class="platform-text">
-          <h2>Headless</h2>
-          <p>
-            Headless builds let content, commerce, and presentation live in the right places. We use them when a
-            project needs complete control over the user experience, better performance, or a more flexible frontend
-            that can work with any API-backed platform or CMS.
-          </p>
-          <a href="/platforms/headless/" class="squiggle">Learn more about Headless</a>
-        </div>
-      </div>
-
-      <!-- Shopify -->
-      <div class="platform">
-        <div class="platform-logo">
-          <ShopifyIcon />
-        </div>
-
-        <div class="platform-text">
-          <h2>Shopify</h2>
-          <p>
-            Shopify stores can be built in two powerful ways: using traditional Liquid themes or with Hydrogen for a
-            fully headless experience&thinsp;—&thinsp;and we’re experts at both. Whether you’re launching a
-            high-performing storefront with advanced functionality or building a scalable headless experience that
-            connects across multiple sales channels, we create Shopify sites that are <strong
-              >designed to sell and built to grow</strong
-            >.
-          </p>
-          <a href="/platforms/shopify/" class="squiggle">Learn more about Shopify</a>
-        </div>
+      </header>
+      <div class="wrapper marketing-directory">
+        {advertisingPlatforms.map((platform) => {
+          const wordmark =
+            wordmarks[
+              `../../assets/advertising/${brandNames[platform.slug]}-wordmark.svg`
+            ];
+          return (
+            <div class="platform">
+              <div class="advertising-logo" aria-hidden="true">
+                <img
+                  class:list={{
+                    wordmark,
+                    "roku-logo": platform.slug === "roku-ads",
+                    "streaming-logo": platform.slug === "hulu-disney-plus-ads",
+                  }}
+                  src={wordmark ?? platform.logo}
+                  alt=""
+                  width="212"
+                  height="64"
+                  loading="lazy"
+                />
+              </div>
+              <div class="platform-text">
+                <h3>{platform.name}</h3>
+                <p>{platform.directoryDescription}</p>
+                <a class="squiggle" href={platform.href}>
+                  Learn more about {platform.name}
+                </a>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   </article>
 </Layout>
 <style lang="scss">
-  .platform {
+  .marketing-directory {
+    padding-bottom: 3rem;
+  }
+
+  .platform-jump {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 2rem 4rem;
-    margin: 1rem 0;
-    padding: 4rem 0;
-    border-bottom: 2px solid var(--teal);
-    &:last-child {
-      border-bottom: 0;
-    }
-    &-logo {
-      flex: 0 1 250px;
-      text-align: center;
-      order: 1;
-      @media (max-width: 960px) {
-        order: 0;
-      }
-      svg,
-      img {
-        width: 100%;
-        height: auto;
-        margin: 1rem 0;
-      }
-      &--headless {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 160px;
-      }
-    }
-    &-text {
-      flex: 1 1 500px;
+    gap: 0.75rem;
+    a:focus-visible {
+      outline-color: white;
     }
   }
 
-  .platform-badge {
-    display: inline-flex;
+  .platform {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
     align-items: center;
+    gap: 2rem 4rem;
+    margin-top: 1rem;
+    padding-block: 4rem;
+    border-bottom: 2px solid var(--teal);
+  }
+
+  .platform-text h3 {
+    font-size: var(--step-5);
+  }
+
+  .advertising-logo {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
     justify-content: center;
-    padding: 1rem 1.5rem;
-    border: 2px solid var(--teal);
-    border-radius: 999px;
-    font-family: var(--sans-serif);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    background: white;
+    align-items: center;
+    min-height: 76px;
+
+    img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .wordmark {
+      width: min(100%, 212px);
+    }
+
+    .roku-logo {
+      width: min(100%, 144px);
+    }
+
+    .streaming-logo {
+      width: 92px;
+      height: 76px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .platform {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .advertising-logo {
+      grid-column: 1;
+      justify-content: flex-start;
+
+      img {
+        object-position: left center;
+      }
+
+      .wordmark {
+        width: min(100%, 184px);
+      }
+    }
   }
 </style>

@@ -1,0 +1,88 @@
+---
+import Layout from "../../Base.astro";
+import SimpleHero from "../../components/SimpleHero.astro";
+import { advertisingPlatforms } from "../../lib/advertisingPlatforms";
+import "../../styles/pages/_services-list.scss";
+
+export function getStaticPaths() {
+  return advertisingPlatforms.map((platform) => ({
+    params: { advertising: platform.slug },
+    props: { platform },
+  }));
+}
+
+const { platform } = Astro.props;
+---
+
+<Layout
+  title={`${platform.name} | Kelp`}
+  description={platform.description}
+  darkHeader={true}
+>
+  <article>
+    <SimpleHero
+      tagline="Advertising Platforms"
+      title={platform.name}
+      description={platform.directoryDescription}
+      dark={true}
+    />
+    <section class="wrapper wrapper--narrow advertising-overview" aria-labelledby="platform-fit">
+      <img class="platform-brand" src={platform.logo} alt="" width="120" height="80" />
+      <div>
+        <h2 id="platform-fit">When to use {platform.name}</h2>
+        <p>{platform.fit}</p>
+      </div>
+    </section>
+    <section class="service-body advertising-campaign" aria-labelledby="platform-campaign">
+      <div class="wrapper wrapper--narrow">
+        <h2 id="platform-campaign">How we plan and measure campaigns</h2>
+        <p>{platform.approach}</p>
+        <p>{platform.measurement}</p>
+        <p class="advertising-directory-link">
+          <a href="/platforms/#advertising-platforms">Explore all advertising platforms</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .advertising-overview {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  .advertising-overview h2,
+  .advertising-campaign h2 {
+    max-width: none;
+    margin: 0;
+    font-size: var(--step-4);
+  }
+
+  .platform-brand {
+    object-fit: contain;
+  }
+
+  .advertising-campaign {
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  .advertising-directory-link {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 767px) {
+    .advertising-overview {
+      grid-template-columns: 1fr;
+    }
+
+    .platform-brand {
+      width: 90px;
+      height: 60px;
+      object-position: left center;
+    }
+  }
+</style>
