@@ -14,9 +14,10 @@ interface Props {
   perPage?: number;
   tag?: number | string;
   slugs?: readonly string[];
+  heading?: string;
 }
 
-const { perPage = 3, tag = 65, slugs = [] } = Astro.props;
+const { perPage = 3, tag = 65, slugs = [], heading } = Astro.props;
 const filter = slugs.length
   ? `slug=${encodeURIComponent(slugs.join(","))}`
   : `tags=${tag}`;
@@ -66,8 +67,7 @@ const postsWithImages = resolvedPosts.filter((post) =>
     <div class="service-related-work wrapper">
       <div class="service-related-work-left">
         <h2 data-lg-sticky="top">
-          Check Out <br />
-          Our Work
+          {heading ?? <>Check Out <br /> Our Work</>}
         </h2>
       </div>
       <div class="service-related-work-right">

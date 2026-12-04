@@ -18,11 +18,13 @@ type WorkPost = Record<string, any> & {
 const {
   tag,
   category,
+  slugs: selectedSlugs = [],
   limit = 6,
   heading = "Our Work",
   subheading = "In the real-world",
   description = "The proof is in the pudding as they say here in the south. Weird sayings aside, it’s one thing to have a good strategy, but it takes special talent to deliver on that strategy with excellence. Take a peak at some of our recent work below.",
 } = Astro.props;
+const slugs: readonly string[] = selectedSlugs;
 
 // helper to strip HTML tags from WP excerpts
 const decodeEntities = (str = "") =>
@@ -37,21 +39,25 @@ const stripHTML = (html = "") =>
   decodeEntities(html.replace(/<[^>]*>/g, "").trim());
 
 // Build query params dynamically
-let queryParams = `per_page=${limit}&orderby=date&order=desc`;
+let queryParams = `per_page=${slugs.length || limit}&orderby=date&order=desc`;
 
-if (tag) {
-  queryParams += `&tags=${tag}`; // use tag slug
-}
-
-if (category) {
-  queryParams += `&categories=${category}`;
+if (slugs.length) {
+  queryParams += `&slug=${encodeURIComponent(slugs.join(","))}`;
+} else {
+  if (tag) queryParams += `&tags=${tag}`;
+  if (category) queryParams += `&categories=${category}`;
 }
 
 // Fetch posts with filters applied
-const posts = await fetchWpJson(
+const fetchedPosts = await fetchWpJson(
   `/work?${queryParams}&_embed`,
   [] as WorkPost[],
 );
+const posts = slugs.length
+  ? slugs
+      .flatMap((slug) => fetchedPosts.filter((post) => post.slug === slug))
+      .slice(0, limit)
+  : fetchedPosts;
 
 const resolvedPosts: Array<WorkPost & { heroImageUrl: string | null }> =
   await Promise.all(

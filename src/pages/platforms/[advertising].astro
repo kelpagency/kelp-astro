@@ -19,21 +19,50 @@ const searchArticles = [
   "how-to-set-up-microsoft-ads",
   "free-website-conversion-checker-tool",
 ];
-const campaignArticles = [
+const audienceArticles = [
   "how-to-create-marketing-personas",
   "how-to-craft-your-brand-messaging",
-  "free-website-conversion-checker-tool",
+  "how-to-do-a-competitive-analysis",
+];
+const videoArticles = [
+  "the-basics-of-good-lighting",
+  "adding-depth-to-your-2d-animation-by-using-the-parallax-method",
+  "how-to-craft-your-brand-messaging",
 ];
 const platformArticles: Record<string, string[]> = {
   "google-ads": searchArticles,
   "microsoft-ads": [searchArticles[1], searchArticles[0], searchArticles[2]],
-  "meta-ads": ["facebook-domain-verification-why-you-need-to-do-it", ...campaignArticles.slice(0, 2)],
-  "youtube-ads": ["the-basics-of-good-lighting", ...campaignArticles.slice(0, 2)],
+  "meta-ads": ["facebook-domain-verification-why-you-need-to-do-it", ...audienceArticles.slice(0, 2)],
+  "snapchat-ads": videoArticles,
+  "tiktok-ads": videoArticles,
+  "youtube-ads": videoArticles,
+  "hulu-disney-plus-ads": videoArticles,
+  "roku-ads": videoArticles,
+  "spotify-ads": [
+    "how-to-find-your-brand-voice",
+    "how-to-craft-your-brand-messaging",
+    "how-to-create-marketing-personas",
+  ],
   "chatgpt-ads": [
     "how-to-set-up-chatgpt-ads",
     "how-to-appear-in-chatgpt-search-results",
     "free-website-conversion-checker-tool",
   ],
+};
+const lowmanCampaign = ["lowman-law-firm"];
+const paidSocialWork = ["elev8-fun", "a-new-generation"];
+const videoWork = ["lowman-law-firm", "elev8-fun", "hivis-supply"];
+const platformWork: Record<string, string[]> = {
+  "google-ads": lowmanCampaign,
+  "microsoft-ads": lowmanCampaign,
+  "meta-ads": [...lowmanCampaign, ...paidSocialWork],
+  "snapchat-ads": ["elev8-fun", "hivis-supply"],
+  "tiktok-ads": ["hivis-supply", "elev8-fun"],
+  "youtube-ads": lowmanCampaign,
+  "hulu-disney-plus-ads": videoWork,
+  "roku-ads": videoWork,
+  "spotify-ads": lowmanCampaign,
+  "chatgpt-ads": lowmanCampaign,
 };
 ---
 
@@ -65,10 +94,13 @@ const platformArticles: Record<string, string[]> = {
           <a href="/platforms/#advertising-platforms">Explore all advertising platforms</a>
         </p>
       </div>
-      <ServicesRelatedWork slugs={["lowman-law-firm", "elev8-fun", "a-new-generation"]} />
+      <ServicesRelatedWork
+        slugs={platformWork[platform.slug] ?? paidSocialWork}
+        heading="Related Campaign Work"
+      />
     </section>
     <FeaturedArticles
-      slugs={platformArticles[platform.slug] ?? campaignArticles}
+      slugs={platformArticles[platform.slug] ?? audienceArticles}
       heading="Related Articles"
     />
   </article>
