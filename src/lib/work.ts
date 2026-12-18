@@ -77,6 +77,15 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Motion Graphics": "/services/motion-graphics/",
     },
   },
+  "good-time": {
+    title: "Good Time: WooCommerce Wine Shop for Local Pickup",
+    description:
+      "Kelp built a WooCommerce wine shop for Good Time in Brooksville, Florida, with local pickup and spreadsheet imports for product photos and stock levels.",
+    links: {
+      "Mountaineer Coffee": "/work/mountaineer-coffee/",
+      WordPress: "/platforms/wordpress/",
+    },
+  },
   "harts-meat-market": {
     title: "Hart’s Meat Market: Branding & Packaging Design",
     description:
@@ -113,6 +122,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       Copywriting: "/services/copywriting/",
       "Website Migration": "/services/website-development/",
     },
+  },
+  karv: {
+    title: "KARV: Custom WordPress Theme for a Communications Firm",
+    description:
+      "Kelp turned KARV’s prototype into a custom WordPress theme so its communications team can update adviser profiles, publish news and manage navigation.",
+    links: { "custom WordPress theme": "/platforms/wordpress/" },
   },
   "lowman-law-firm": {
     title: "Lowman Law Firm: Website Redesign & Digital Marketing",
@@ -176,6 +191,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     description:
       "Kelp explored classic and modern logo concepts for Spring Water Spirits to create a visual identity for bottles, labels and digital use.",
     links: { Branding: "/services/branding/" },
+  },
+  "the-blue-screw": {
+    title: "The Blue Screw: Ecommerce Website for Utility Tools",
+    description:
+      "Kelp built an ecommerce site for The Blue Screw where utility crews can watch product videos, compare valve box tools and select a shaft length.",
+    links: { "product page": "/services/website-development/" },
   },
   "the-lodge-at-smoky-cove": {
     title: "The Lodge at Smoky Cove: Vacation Rental Branding & Web Design",
