@@ -11,6 +11,7 @@ interface Props extends Omit<
   height: number | string;
   widths?: number[];
   priority?: boolean;
+  preserveRatio?: boolean;
 }
 
 const {
@@ -19,12 +20,15 @@ const {
   height,
   widths = [],
   priority,
+  preserveRatio = false,
   ...attributes
 } = Astro.props;
 const imageUrl = (size: number | string) =>
   toJetpackImageUrl(
     src,
-    `resize=${size},${Math.round((Number(size) * Number(height)) / Number(width))}&quality=80&ssl=1`,
+    preserveRatio
+      ? `w=${size}&quality=80&ssl=1`
+      : `resize=${size},${Math.round((Number(size) * Number(height)) / Number(width))}&quality=80&ssl=1`,
   )!;
 ---
 

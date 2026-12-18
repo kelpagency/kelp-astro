@@ -1,5 +1,7 @@
 ---
 import { caseStudies, workContent, workTitle } from "../../lib/work";
+import { workHeroes } from "../../lib/workHeroes";
+import { Image } from "astro:assets";
 import Layout from "../../Base.astro";
 import FeaturedArticles from "../../components/FeaturedArticles.astro";
 import "../../styles/pages/_wordpress.scss";
@@ -71,27 +73,21 @@ const schema = {
   },
 };
 
-let bgUrl = null;
-let thumbUrl = null;
-let bgOriginalUrl = null;
-
-// hero image (ACF hero.background.image)
-if (acf?.hero?.background?.image) {
-  const media = await fetchWpJson(
-    `/media/${acf.hero.background.image}`,
-    null as Record<string, any> | null,
-  );
-  const original = media?.source_url || null;
-  bgOriginalUrl = original;
-  bgUrl = toJetpackImageUrl(original);
-  thumbUrl = toJetpackImageUrl(
-    media?.media_details?.sizes?.medium?.source_url ||
-      media?.media_details?.sizes?.thumbnail?.source_url ||
-      original,
-  );
-}
-
-let isDarkHero = false;
+const fallback = workHeroes[Astro.params.slug];
+const heroId = acf?.hero?.background?.image;
+const mediaId = heroId || (typeof fallback?.background === "number" && fallback.background);
+const media = mediaId
+  ? await fetchWpJson(`/media/${mediaId}`, null as Record<string, any> | null)
+  : null;
+const customHero = Boolean(heroId && media?.source_url);
+const localHero = !customHero && typeof fallback?.background === "object" && fallback.background;
+const bgUrl = media?.source_url || image?.[0];
+const thumbUrl = customHero && toJetpackImageUrl(
+  media?.media_details?.sizes?.medium?.source_url ||
+  media?.media_details?.sizes?.thumbnail?.source_url ||
+  bgUrl,
+);
+let isDarkHero = customHero ? acf?.hero?.background?.color === "Dark" : !fallback?.light;
 
 // brightness detection
 if (thumbUrl) {
@@ -112,11 +108,10 @@ if (thumbUrl) {
   }
 }
 
-const accentCandidate =
-  typeof acf?.site_frame_color === "string" ? acf.site_frame_color.trim() : "";
-const accent = /^(?:transparent|#[\da-f]{3,8})$/i.test(accentCandidate)
-  ? accentCandidate
-  : "transparent";
+const frameColor = String(acf?.site_frame_color ?? "").trim().replace(/^##+/, "#");
+const accent = /^#(?:[a-f\d]{3}|[a-f\d]{6})$/i.test(frameColor) && frameColor !== "#151515"
+  ? frameColor
+  : fallback?.accent ?? (isDarkHero ? "var(--green)" : "var(--purple)");
 const safeContent = sanitizeHtml(content);
 ---
 
@@ -131,12 +126,22 @@ const safeContent = sanitizeHtml(content);
   articleModified={safeDateModified}
 >
   <article class:list={["work-post", { "work-post--lowman": Astro.params.slug === "lowman-law-firm" }]} style={`--accent: ${accent};`}>
-    <div class={`work-post-hero ${isDarkHero ? "is-dark" : ""}`}>
+    <div class:list={["work-post-hero", { "is-dark": isDarkHero, "has-backdrop": !customHero }]}>
       {
-        bgUrl && (
+        localHero ? (
+          <Image
+            src={localHero}
+            alt=""
+            widths={[480, 768, 1200].filter((width) => width < localHero.width).concat(localHero.width)}
+            sizes="70vw"
+            priority
+            class="work-post-hero-img"
+          />
+        ) : bgUrl && (
           <WpImage
-            src={bgOriginalUrl || bgUrl}
-            alt={rawTitle}
+            src={bgUrl}
+            alt=""
+            preserveRatio
             width="1920"
             height="1080"
             widths={[768, 1200, 1600, 1920]}
@@ -299,12 +304,27 @@ const safeContent = sanitizeHtml(content);
           height: 100%;
           position: absolute;
           inset: 0;
-          img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
+          object-fit: cover;
+          object-position: center;
+        }
+
+        &.has-backdrop {
+          --veil: 255 255 255;
+          &.is-dark { --veil: 9 17 29; }
+
+          .work-post-hero-img {
+            width: 70%;
+            left: auto;
           }
+
+          &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, rgb(var(--veil)) 33%, rgb(var(--veil) / 0.78) 65%, rgb(var(--veil) / 0.42));
+          }
+
+          .wrapper { z-index: 1; }
         }
 
         .wrapper {
@@ -342,7 +362,7 @@ const safeContent = sanitizeHtml(content);
             width: 200px;
             background: var(--accent);
             height: 0.5rem;
-            margin-top: 0;
+            margin-top: clamp(1rem, 2vw, 2rem);
           }
         }
       }
