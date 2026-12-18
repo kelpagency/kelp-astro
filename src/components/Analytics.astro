@@ -1,0 +1,32 @@
+<script
+  is:inline
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=G-VLVG9CQ76D"
+></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag =
+    window.gtag ||
+    function () {
+      window.dataLayer.push(arguments);
+    };
+  if (!window.kelpGaInitialized) {
+    window.kelpGaInitialized = true;
+    window.gtag("js", new Date());
+    window.gtag("config", "G-VLVG9CQ76D");
+  }
+</script>
+
+<script>
+  import { trackAI, updateReferral } from "../lib/aiReferral";
+
+  updateReferral(true);
+  // ClientRouter swaps keep the original document.referrer.
+  document.addEventListener("astro:after-swap", () => updateReferral(false));
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a");
+    if (link?.protocol === "tel:") trackAI("ai_phone_click");
+    if (link?.protocol === "mailto:") trackAI("ai_email_click");
+  });
+</script>

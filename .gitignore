@@ -2,7 +2,8 @@
 dist/
 .output/
 .astro/
-tests/
+tests/*
+!tests/ai-referral.test.mjs
 # dependencies
 node_modules/
 

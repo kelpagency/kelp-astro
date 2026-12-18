@@ -119,6 +119,7 @@ const schema = [
   </style>
 
   <script>
+    import { tagMeeting } from "../lib/aiReferral";
     const HUBSPOT_MEETINGS_SCRIPT_SRC =
       "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
     const HUBSPOT_EMBED_SELECTOR = "#meetings-embed";
@@ -168,6 +169,7 @@ const schema = [
       }
 
       clearMeetingsTimers();
+      tagMeeting(container);
       container.replaceChildren();
 
       document

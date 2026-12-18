@@ -1,4 +1,5 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import "../styles/global.scss";
 import "../styles/pages/qr-code-maker.scss";
 import qrImage from "../assets/images/resources/qr-code-maker.png";
@@ -42,24 +43,7 @@ const canonical = new URL("/qr-code-maker/", "https://www.kelp.agency");
         ...schema,
       }).replace(/</g, "\\u003c")}
     />
-    <script
-      is:inline
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-VLVG9CQ76D"
-    ></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag =
-        window.gtag ||
-        function () {
-          window.dataLayer.push(arguments);
-        };
-      if (!window.kelpGaInitialized) {
-        window.kelpGaInitialized = true;
-        window.gtag("js", new Date());
-        window.gtag("config", "G-VLVG9CQ76D");
-      }
-    </script>
+    <Analytics />
   </head>
   <body class="qr-maker-page">
     <a href="#main" class="screen-reader-text">

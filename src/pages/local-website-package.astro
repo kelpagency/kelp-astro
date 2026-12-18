@@ -211,6 +211,7 @@ const schema = [buildServiceSchema({ name: "Local Business Website Package", des
       <form name="local-business-booking" method="POST" action="/" data-netlify="true" {...netlifyFormAttributes} netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="local-business-booking">
         <input type="hidden" name="package" value="Kelp Starter — starting at $2,000">
+        <input type="hidden" name="ai_source">
         <input type="hidden" name="included" value={starterIncludedFormValue}>
         <p class="lp-honeypot"><label>Don’t fill this out: <input name="bot-field"></label></p>
         <div class="lp-form-grid">
@@ -237,6 +238,7 @@ const schema = [buildServiceSchema({ name: "Local Business Website Package", des
 </Layout>
 
 <script>
+  import { aiSource, tagMeeting, trackAI } from "../lib/aiReferral";
   const bookingDialog = document.querySelector<HTMLDialogElement>("#local-business-booking");
   const bookingForm = bookingDialog?.querySelector<HTMLFormElement>("form");
   const formStep = bookingDialog?.querySelector<HTMLElement>("[data-booking-form-step]");
@@ -263,6 +265,7 @@ const schema = [buildServiceSchema({ name: "Local Business Website Package", des
 
   const loadMeetingsEmbed = () => {
     if (document.querySelector("script[data-local-meetings-embed]")) return;
+    tagMeeting(meetingsStep?.querySelector<HTMLElement>(".meetings-iframe-container"));
     const script = document.createElement("script");
     script.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
     script.async = true;
@@ -291,6 +294,7 @@ const schema = [buildServiceSchema({ name: "Local Business Website Package", des
     const submitButton = bookingForm.querySelector<HTMLButtonElement>("button[type='submit']");
     const body = new URLSearchParams();
     new FormData(bookingForm).forEach((value, key) => body.append(key, String(value)));
+    body.set("ai_source", aiSource());
     if (submitButton) submitButton.disabled = true;
     if (errorMessage) errorMessage.hidden = true;
 
@@ -301,6 +305,7 @@ const schema = [buildServiceSchema({ name: "Local Business Website Package", des
         body: body.toString(),
       });
       if (!response.ok) throw new Error("Form submission failed");
+      trackAI("ai_package_inquiry");
       if (formStep) formStep.hidden = true;
       if (meetingsStep) meetingsStep.hidden = false;
       loadMeetingsEmbed();
