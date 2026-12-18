@@ -1,4 +1,5 @@
 ---
+import { workCardTitle } from "../lib/work";
 import WpImage from "./WpImage.astro";
 import { fetchWpJsonCached } from "../lib/wp";
 import { sanitizeTitleHtml, toPlainText } from "../lib/sanitize";
@@ -98,7 +99,7 @@ const postsWithImages = resolvedPosts.filter((post) =>
             <WpImage
               src={(post.heroImageUrl || post.fimg_url) as string}
               loading="lazy"
-              alt={toPlainText(post.title.rendered)}
+              alt={toPlainText(workCardTitle(post.slug, post.title.rendered))}
               width={960}
               height={720}
               widths={[480, 720, 960, 1280]}
@@ -107,7 +108,7 @@ const postsWithImages = resolvedPosts.filter((post) =>
             <h3
               class="h5"
               transition:name={`heading-${post.id}`}
-              set:html={sanitizeTitleHtml(post.title.rendered)}
+              set:html={sanitizeTitleHtml(workCardTitle(post.slug, post.title.rendered))}
             />
             <p>
               <a href={`/work/${post.slug}/`} class="squiggle">

@@ -1,4 +1,5 @@
 ---
+import { workCardTitle } from "../lib/work";
 import ArrowIcon from "./ArrowIcon.astro";
 import WpImage from "./WpImage.astro";
 import "flickity/css/flickity.css";
@@ -108,7 +109,7 @@ const hasPosts = postsWithImages.length > 0;
               <div class="recent-work-slider-item-media">
                 <WpImage
                   src={(post.heroImageUrl || post.fimg_url) as string}
-                  alt={toPlainText(post.title.rendered)}
+                  alt={toPlainText(workCardTitle(post.slug, post.title.rendered))}
                   width={980}
                   height={552}
                   widths={[480, 720, 980, 1440]}
@@ -121,7 +122,7 @@ const hasPosts = postsWithImages.length > 0;
                 <h3
                   class="recent-work-slider-item-text-heading h6"
                   transition:name={`heading-${post.id}`}
-                  set:html={sanitizeTitleHtml(post.title.rendered)}
+                  set:html={sanitizeTitleHtml(workCardTitle(post.slug, post.title.rendered))}
                 />
                 <div class="recent-work-slider-item-text-body">
                   <p class="recent-work-slider-item-text-body-p">
@@ -131,7 +132,7 @@ const hasPosts = postsWithImages.length > 0;
                     <a href={`/work/${post.slug}/`} class="squiggle">
                       Read More{" "}
                       <span class="screen-reader-text">
-                        About {toPlainText(post.title.rendered)}
+                        About {toPlainText(workCardTitle(post.slug, post.title.rendered))}
                       </span>
                     </a>
                   </p>

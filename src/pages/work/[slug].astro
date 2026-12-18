@@ -1,4 +1,5 @@
 ---
+import { caseStudies, workContent, workTitle } from "../../lib/work";
 import Layout from "../../Base.astro";
 import FeaturedArticles from "../../components/FeaturedArticles.astro";
 import "../../styles/pages/_wordpress.scss";
@@ -18,10 +19,10 @@ export async function getStaticPaths() {
     return {
       params: { slug: post.slug },
       props: {
-        title: post.title.rendered,
-        description: toPlainText(post.excerpt.rendered),
+        title: workTitle(post.slug, post.title.rendered),
+        description: caseStudies[post.slug]?.description ?? toPlainText(post.excerpt.rendered),
         image: [post.fimg_url],
-        content: post.content.rendered,
+        content: workContent(post.slug, post.content.rendered),
         tagIds: post.tags,
         id: post.id,
         acf: post.acf,
@@ -47,16 +48,6 @@ const {
 const rawTitle = toPlainText(title);
 const seoTitle = `${rawTitle} | Kelp`;
 const titleWords = rawTitle.split(/\s+/);
-
-const formattedTitle =
-  titleWords.length > 1
-    ? titleWords
-        .map(
-          (word: string) =>
-            `<span class="work-post-hero-title-word">${word}</span>`,
-        )
-        .join(" ")
-    : rawTitle;
 
 const now = new Date();
 const modifiedDate = dateModified ? new Date(dateModified) : null;
@@ -156,7 +147,12 @@ const safeContent = sanitizeHtml(content);
         )
       }
       <div class="wrapper">
-        <h1 transition:name={`heading-${id}`} set:html={formattedTitle} />
+        <h1
+          class:list={{ "case-study-title": rawTitle.includes(": ") }}
+          transition:name={`heading-${id}`}
+        >{titleWords.map((word: string, i: number) => (
+          <>{i > 0 && " "}<span class="work-post-hero-title-word">{word}</span></>
+        ))}</h1>
       </div>
     </div>
 
@@ -320,6 +316,17 @@ const safeContent = sanitizeHtml(content);
 
           span:last-child {
             display: block;
+          }
+
+          &.case-study-title {
+            font-size: min(8vw, 6rem);
+            overflow-wrap: anywhere;
+            line-height: 1;
+            text-wrap: balance;
+
+            span:last-child {
+              display: inline;
+            }
           }
 
           &::after {
