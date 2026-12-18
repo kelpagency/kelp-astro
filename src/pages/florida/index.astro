@@ -1,0 +1,60 @@
+---
+import Layout from "../../Base.astro";
+import { areas } from "../../lib/florida";
+import { buildCollectionPageSchema, buildItemList } from "../../lib/schema";
+
+const title = "Florida Creative Agency | Kelp’s Service Areas";
+const description =
+  "Explore Kelp’s web design, branding and marketing projects in Brooksville, Tampa Bay and Central Florida.";
+const schema = buildCollectionPageSchema(
+  title,
+  description,
+  buildItemList(
+    areas.map((area) => ({ name: area.name, url: `/florida/${area.slug}/` })),
+  ),
+);
+---
+
+<Layout title={title} description={description} schema={schema}>
+  <article class="wrapper wrapper--narrow">
+    <h1>Kelp in Florida</h1>
+    <p>
+      Our team calls Brooksville home. Explore the websites, campaigns and
+      brands we’ve built with businesses across Florida.
+    </p>
+    {areas.map((area) => (
+      <a href={`/florida/${area.slug}/`}>
+        <h2>
+          {area.name} <span aria-hidden="true">→</span>
+        </h2>
+        <p>{area.description}</p>
+      </a>
+    ))}
+  </article>
+</Layout>
+<style>
+  article {
+    padding-block: 4rem 7rem;
+  }
+  h1 {
+    margin-top: 0;
+  }
+  a {
+    display: block;
+    border-top: 1px solid var(--light-grey);
+    padding: 2rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  h2 {
+    font-size: var(--step-4);
+    margin: 0 0 0.75rem;
+  }
+  a:hover h2,
+  a:focus-visible h2 {
+    text-decoration: underline;
+  }
+  a p {
+    margin: 0;
+  }
+</style>

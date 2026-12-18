@@ -1,0 +1,262 @@
+---
+import { Picture } from "astro:assets";
+import Layout from "../../Base.astro";
+import WpImage from "../../components/WpImage.astro";
+import { areas } from "../../lib/florida";
+import { buildFaqSchema, buildServiceSchema } from "../../lib/schema";
+import { fetchWpJsonRequired } from "../../lib/wp";
+import { workCardTitle } from "../../lib/work";
+
+export function getStaticPaths() {
+  return areas.map((area) => ({
+    params: { area: area.slug },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: (typeof areas)[number];
+}
+const { area } = Astro.props;
+const posts = await fetchWpJsonRequired(
+  "/work?per_page=100&_embed",
+  [] as { slug: string; fimg_url?: string; title: { rendered: string } }[],
+);
+const projects = area.projects.map((project) => {
+  const post = posts.find((item) => item.slug === project.slug);
+  return {
+    ...project,
+    name: workCardTitle(project.slug, post?.title.rendered ?? project.slug),
+    image: post?.fimg_url,
+  };
+});
+const schema = [
+  {
+    ...buildServiceSchema({
+      name: area.heading,
+      description: area.description,
+      url: Astro.url.href,
+    }),
+    areaServed: {
+      "@type": area.slug === "brooksville" ? "City" : "Place",
+      name: area.slug === "brooksville" ? "Brooksville, Florida" : area.name,
+    },
+  },
+  buildFaqSchema(area.questions),
+];
+---
+
+<Layout
+  title={area.title}
+  description={area.description}
+  image={area.photo.src}
+  schema={schema}
+>
+  <article class="wrapper region">
+    <header class="split intro">
+      <div>
+        <a class="eyebrow" href="/florida/">
+          Kelp in Florida
+        </a>
+        <h1>{area.heading}</h1>
+        <p>{area.intro}</p>
+        <a class="button" href="/contact/">
+          Schedule a Meeting
+        </a>
+      </div>
+      <Picture
+        src={area.photo}
+        alt={area.alt}
+        formats={["avif", "webp"]}
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 900px) 90vw, 42vw"
+        priority
+      />
+    </header>
+
+    <section>
+      <h2>{area.work}</h2>
+      <div class="projects">
+        {projects.map((project) => (
+          <article>
+            <a href={`/work/${project.slug}/`}>
+              {project.image && (
+                <WpImage
+                  src={project.image}
+                  width={800}
+                  height={560}
+                  widths={[400, 600, 800, 1200]}
+                  sizes="(max-width: 900px) 90vw, 44vw"
+                  alt=""
+                />
+              )}
+              <h3>
+                {project.name} <span aria-hidden="true">→</span>
+              </h3>
+            </a>
+            <p>{project.story}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <figure>
+      <blockquote>{area.quote}</blockquote>
+      <figcaption>{area.credit}</figcaption>
+    </figure>
+
+    <section class="split guide">
+      <div>
+        <h2>{area.guide}</h2>
+        <p>{area.advice}</p>
+        <ul>
+          {area.services.map((service) => (
+            <li>
+              <a href={`/services/${service.path}/`}>{service.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        {area.questions.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+        <p>
+          Have a simple site in mind? Our{" "}
+          <a href="/local-website-package/">local website package</a> starts at
+          $2,000.
+        </p>
+      </div>
+    </section>
+    <nav aria-label="Other Florida service areas">
+      {areas
+        .filter((item) => item.slug !== area.slug)
+        .map((item) => (
+          <a href={`/florida/${item.slug}/`}>
+            {item.name} <span aria-hidden="true">→</span>
+          </a>
+        ))}
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .region {
+    --space: clamp(3.5rem, 7vw, 7rem);
+    padding-block: 3rem var(--space);
+  }
+  .split,
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5vw;
+  }
+  .intro {
+    align-items: center;
+  }
+  .intro :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6/5;
+    object-fit: cover;
+    box-shadow: 12px 12px var(--green);
+  }
+  .eyebrow,
+  figcaption,
+  nav {
+    font: 600 var(--step-0)/1.5 var(--sans-serif);
+  }
+  h1,
+  h2 {
+    margin: 1.25rem 0;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.15rem, 4.6vw, 4.7rem);
+    line-height: 1.06;
+  }
+  h2 {
+    font-size: var(--step-4);
+  }
+  h3 {
+    font-size: var(--step-2);
+    margin: 1.4rem 0 0.5rem;
+  }
+  p {
+    margin: 0 0 1.4rem;
+  }
+  section,
+  figure,
+  nav {
+    margin: var(--space) 0 0;
+  }
+  .projects {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .projects a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .projects a:hover h3,
+  .projects a:focus-visible h3 {
+    text-decoration: underline;
+  }
+  .projects :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 10/7;
+    object-fit: cover;
+  }
+  figure {
+    text-align: center;
+    background: var(--lighter-teal);
+    padding: clamp(1.5rem, 5vw, 5rem);
+  }
+  blockquote {
+    margin: 0 auto 1.4rem;
+    font: 500 var(--step-2)/1.45 var(--sans-serif);
+    max-width: 55ch;
+  }
+  .guide h2 {
+    margin-top: 0;
+  }
+  ul {
+    padding-left: 1.2rem;
+  }
+  details {
+    border-top: 1px solid var(--light-grey);
+  }
+  summary {
+    padding: 1.25rem 0;
+    cursor: pointer;
+    font: 600 var(--step-1)/1.4 var(--sans-serif);
+  }
+  details + p {
+    border-top: 1px solid var(--light-grey);
+    padding-top: 1.25rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .split,
+    .projects {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .intro :global(img) {
+      aspect-ratio: 3/2;
+    }
+    h1 {
+      font-size: var(--step-5);
+    }
+  }
+</style>

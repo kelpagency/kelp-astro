@@ -11,6 +11,7 @@ The links below point to the official site's HTML pages. Use the relevant pages 
 - [Home](https://www.kelp.agency/): Overview of Kelp, our services, recent work, and approach.
 - [About Kelp](https://www.kelp.agency/about/): Mission, founding story, culture, and team.
 - [Our work](https://www.kelp.agency/work/): Client projects and case studies.
+- [Florida service areas](https://www.kelp.agency/florida/): Projects and services in [Brooksville](https://www.kelp.agency/florida/brooksville/), [Tampa Bay](https://www.kelp.agency/florida/tampa/) and [Central Florida](https://www.kelp.agency/florida/central-florida/).
 - [Clients](https://www.kelp.agency/work/clients/): Businesses and organizations we have worked with.
 - [Contact](https://www.kelp.agency/contact/): Contact details and project inquiries.
 
