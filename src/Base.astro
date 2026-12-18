@@ -281,7 +281,6 @@ const schemaJson = JSON.stringify({
     <script>
       import {
         Luge,
-        Reveal,
         ScrollAnimation,
         Cursor,
         LottiePlayer,
@@ -289,13 +288,13 @@ const schemaJson = JSON.stringify({
         Browser,
       } from "@waaark/luge";
       import lottie from "lottie-web/build/player/lottie_light";
+      import "./lib/reveals";
       import { annotate } from "rough-notation";
 
       window.lottie = lottie;
       // Luge 1.x uses explicit plugin registration and initialization.
       const luge = new Luge();
       luge.addPlugin("browser", Browser);
-      luge.addPlugin("reveal", Reveal);
       luge.addPlugin("scroll", ScrollAnimation);
       luge.addPlugin("cursor", Cursor);
       luge.addPlugin("lottie", LottiePlayer);
@@ -322,7 +321,7 @@ const schemaJson = JSON.stringify({
           show: false,
         },
       });
-      luge.init();
+      if ("IntersectionObserver" in window) luge.init();
 
       const restoreScrollState = () => {
         document.documentElement.style.removeProperty("overflow");
@@ -330,6 +329,7 @@ const schemaJson = JSON.stringify({
       };
 
       const initEmphasis = () => {
+        if (!("IntersectionObserver" in window)) return;
         const prefersReducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
@@ -383,6 +383,7 @@ const schemaJson = JSON.stringify({
       initEmphasis();
 
       const initAutoplayMedia = () => {
+        if (!("IntersectionObserver" in window)) return;
         const videos = document.querySelectorAll<HTMLVideoElement>(
           "video[data-site-autoplay]",
         );
@@ -419,7 +420,7 @@ const schemaJson = JSON.stringify({
 
       document.addEventListener("astro:after-swap", () => {
         restoreScrollState();
-        if (window.luge) {
+        if ("IntersectionObserver" in window && window.luge) {
           setTimeout(() => {
             window.luge.lifecycle.refresh();
           }, 200);

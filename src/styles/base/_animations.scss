@@ -2,9 +2,18 @@ html {
   scroll-behavior: smooth;
 }
 
-.lg-reveal,
-[data-lg-reveal-stagger] > * {
-  opacity: 0.0001;
+// Luge hides uninitialized elements. Only an active animation may hide content.
+[data-lg-reveal] {
+  opacity: 1;
+  will-change: auto;
+}
+
+.lg-reveal.is-in {
+  transition-delay: var(--reveal-delay, 0ms);
+
+  &::after {
+    transition-delay: calc(400ms + var(--reveal-delay, 0ms));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22,9 +31,8 @@ html {
   }
 
   .lg-reveal,
-  [data-lg-reveal-stagger] > * {
-    opacity: 1 !important;
-    transform: none !important;
+  .lg-reveal::after {
+    transition: none !important;
   }
 }
 
