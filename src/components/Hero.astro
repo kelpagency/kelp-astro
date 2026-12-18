@@ -110,7 +110,7 @@ const posterSrcSet = heroPosters
       fetchpriority="high"
       src={heroPosters[heroPosters.length - 1].src}
       srcset={posterSrcSet}
-      sizes="(max-width: 600px) 350px, (max-width: 1100px) 500px, (max-width: 1400px) 750px, 1018px"
+      sizes="(max-width: 600px) 350px, (max-width: 1400px) clamp(500px, calc(100vw - 600px), 750px), clamp(750px, calc(100vw - 850px), 1018px)"
       width="1018"
       height="764"
       alt=""
@@ -387,7 +387,7 @@ const posterSrcSet = heroPosters
     padding-top: 1rem;
     min-height: 720px;
     @media (min-width: 1400px) {
-      min-height: 880px;
+      min-height: clamp(800px, 65vw - 240px, 980px);
       padding-left: 70px;
     }
     .wrapper {
@@ -398,7 +398,7 @@ const posterSrcSet = heroPosters
       right: 0;
       bottom: -2rem;
       z-index: 3;
-      width: 1018px;
+      width: clamp(750px, 100vw - 850px, 1018px);
       aspect-ratio: 4 / 3;
       pointer-events: none;
       > img {
@@ -422,10 +422,7 @@ const posterSrcSet = heroPosters
         }
       }
       @media (max-width: 1400px) {
-        width: 750px;
-      }
-      @media (max-width: 1100px) {
-        width: 500px;
+        width: clamp(500px, 100vw - 600px, 750px);
       }
       @media (max-width: 600px) {
         width: min(350px, 100%);

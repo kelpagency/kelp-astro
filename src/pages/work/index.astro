@@ -6,6 +6,7 @@ import { fetchWpJsonRequired, getWpTags } from "../../lib/wp";
 import { buildCollectionPageSchema, buildItemList } from "../../lib/schema";
 import { sanitizeTitleHtml, toPlainText } from "../../lib/sanitize";
 import { getWorkIndustries } from "../../lib/workIndustries";
+import { workLayout } from "../../lib/workLayout";
 import { workFilters } from "../../lib/workFilters";
 
 type WorkPost = Record<string, any> & {
@@ -35,15 +36,13 @@ const filters = workFilters.map((filter) => ({
     .map((tag) => tag.id),
 }));
 
-const withOrientation: Array<WorkPost & { isLandscape: boolean }> = posts
+const projects = posts
   .filter((post) => Boolean(post.fimg_url))
   .map((post) => {
     const details = post._embedded?.["wp:featuredmedia"]?.[0]?.media_details;
     return {
       ...post,
-      isLandscape: Boolean(
-        details?.width && details?.height && details.width > details.height,
-      ),
+      ratio: details?.width && details.height ? details.width / details.height : 4 / 3,
       tagNames: post.tags
         .filter((id) => !tags.find((tag) => tag.id === id)?.slug.startsWith("industry-"))
         .slice(0, 3)
@@ -53,11 +52,12 @@ const withOrientation: Array<WorkPost & { isLandscape: boolean }> = posts
         .filter(Boolean),
     };
   });
+const layout = workLayout(projects.map((post) => post.ratio));
 const schema = buildCollectionPageSchema(
   "Our Work",
   "Recent case studies and client work from Kelp Creative Agency.",
   buildItemList(
-    withOrientation.slice(0, 24).map((post) => ({
+    projects.slice(0, 24).map((post) => ({
       name: toPlainText(workTitle(post.slug, post.title.rendered)),
       url: `/work/${post.slug}/`,
     })),
@@ -119,22 +119,20 @@ const schema = buildCollectionPageSchema(
           </select>
         </label>
       </div>
-      {withOrientation.map((post) => (
+      {projects.map((post, index) => (
         <article
-          class={`tease ${post.isLandscape ? "tease--wide" : ""}`}
+          class="tease"
+          style={`--share: ${layout[index].share}; --gaps: ${layout[index].gaps}`}
+          data-ratio={post.ratio}
           data-tags={post.tags.join(",")}
         >
           <WpImage
             src={post.fimg_url as string}
             alt={toPlainText(workCardTitle(post.slug, post.title.rendered))}
             width={1200}
-            height={900}
+            height={Math.round(1200 / post.ratio)}
             widths={[480, 720, 960, 1200, 1600]}
-            sizes={
-              post.isLandscape
-                ? "(max-width: 900px) 100vw, 66vw"
-                : "(max-width: 900px) 100vw, 33vw"
-            }
+            sizes="auto, (max-width: 900px) 90vw, (min-width: 1560px) 920px, 60vw"
             loading="lazy"
           />
           <ul class="tease-tags">
@@ -159,14 +157,13 @@ const schema = buildCollectionPageSchema(
 
 <style lang="scss">
   .archive-list {
-    display: grid;
-    grid-auto-flow: dense;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 4rem;
+    --gap: clamp(1rem, 2.5vw, 2.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rem var(--gap);
     margin-bottom: 5rem;
     margin-top: 5rem;
     @media (max-width: 900px) {
-      display: flex;
       flex-direction: column;
     }
   }
@@ -174,7 +171,6 @@ const schema = buildCollectionPageSchema(
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-    grid-column: 1 / -1;
     width: 100%;
     &-select {
       display: block;
@@ -192,13 +188,17 @@ const schema = buildCollectionPageSchema(
       }
     }
   }
-  .work-filter-empty {
-    grid-column: 1 / -1;
-  }
   .tease {
     position: relative;
-    &--wide {
-      grid-column: span 2;
+    min-width: 0;
+    @media (min-width: 901px) {
+      // Leave room for subpixel rounding when the browser wraps each row.
+      width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - 0.1px);
+    }
+    :global(img) {
+      display: block;
+      width: 100%;
+      height: auto;
     }
     &-tags {
       display: flex;
@@ -227,6 +227,8 @@ const schema = buildCollectionPageSchema(
 </style>
 
 <script>
+  import { workLayout } from "../../lib/workLayout";
+
   const initWorkTagFilter = () => {
     const workPostFilter =
       document.querySelector<HTMLSelectElement>(".work-post-filter");
@@ -247,15 +249,20 @@ const schema = buildCollectionPageSchema(
       const selectedTags = (workPostFilter.selectedOptions[0]?.dataset.tags ?? "")
         .split(",").filter(Boolean);
       const industryTag = industryFilter.selectedOptions[0]?.dataset.tag;
-      let visiblePosts = 0;
+      const visiblePosts: HTMLElement[] = [];
       posts.forEach((post) => {
         const postTags = (post.dataset.tags ?? "").split(",");
         const matchesService = !workPostFilter.value || selectedTags.some((tag) => postTags.includes(tag));
         const matchesIndustry = !industryFilter.value || Boolean(industryTag && postTags.includes(industryTag));
         post.hidden = !(matchesService && matchesIndustry);
-        if (!post.hidden) visiblePosts += 1;
+        if (!post.hidden) visiblePosts.push(post);
       });
-      if (emptyMessage) emptyMessage.hidden = visiblePosts > 0;
+      const layout = workLayout(visiblePosts.map((post) => Number(post.dataset.ratio)));
+      visiblePosts.forEach((post, index) => {
+        post.style.setProperty("--share", String(layout[index].share));
+        post.style.setProperty("--gaps", String(layout[index].gaps));
+      });
+      if (emptyMessage) emptyMessage.hidden = visiblePosts.length > 0;
       const url = new URL(window.location.href);
       for (const [key, value] of [["service", workPostFilter.value], ["industry", industryFilter.value]]) {
         if (value) url.searchParams.set(key, value);
