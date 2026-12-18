@@ -167,6 +167,13 @@ const safeContent = sanitizeHtml(content);
   <FeaturedArticles tag={tagIds} heading="Related Articles" />
 
   <style lang="scss" is:global>
+    /* Resolve ch in the body font before headings inherit the width. */
+    @property --work-copy-width {
+      syntax: "<length>";
+      inherits: true;
+      initial-value: 0px;
+    }
+
     .work-post--lowman .work-post-body {
       --section-space: clamp(3.5rem, 7vw, 7rem);
       --content-space: clamp(1.5rem, 3vw, 3rem);
@@ -198,16 +205,16 @@ const safeContent = sanitizeHtml(content);
       }
 
       > h2.wp-block-heading:not(.h3) {
-        max-width: none;
-        margin: var(--section-space) 0 var(--content-space);
+        margin-block: var(--section-space) var(--content-space);
         padding-top: var(--content-space);
         border-top: 1px solid rgba(15, 23, 34, 0.16);
       }
 
       .wp-block-spacer { display: none; }
       .wp-block-heading { text-wrap: balance; }
-      h2:not(.h3) { max-width: 28ch; line-height: 1.1; margin: 0 0 2rem; }
-      h3 { margin: 3rem 0 1.5rem; }
+      h2:not(.h3) { line-height: 1.1; margin-block: 0 2rem; }
+      > * h2:not(.h3) { max-width: 28ch; }
+      h3 { margin-block: 3rem 1.5rem; }
       > h2 + h3 { margin-top: 0; }
       p { line-height: 1.75; }
       > .wp-block-paragraph,
@@ -350,17 +357,24 @@ const safeContent = sanitizeHtml(content);
       }
 
       &-body {
+        --work-copy-width: 85ch;
+
         > .wp-block-image + .wp-block-paragraph {
           margin-top: 5rem;
         }
 
-        > .wp-block-paragraph {
-          max-width: 85ch;
+        > .wp-block-paragraph,
+        > :is(h2, h3, h4, h5, h6) {
+          max-width: var(--work-copy-width);
           margin-inline: auto;
+        }
 
-          &:has(+ .wp-block-image) {
-            margin-bottom: 5rem;
-          }
+        > :not(h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+          margin-top: clamp(2.5rem, 5vw, 5rem);
+        }
+
+        > .wp-block-paragraph:has(+ .wp-block-image) {
+          margin-bottom: 5rem;
         }
 
         h2 {
