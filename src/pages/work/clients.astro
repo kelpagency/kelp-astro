@@ -9,46 +9,220 @@ import { fetchWpJsonRequired, getWpTags } from '../../lib/wp';
 import { getWorkIndustries } from '../../lib/workIndustries';
 
 const [workPosts, tags] = await Promise.all([
-  fetchWpJsonRequired('/work?per_page=100&_fields=tags,fimg_url', [] as Array<{ tags: number[]; fimg_url?: string }>),
+  // Use the Work archive feed so the same featured posts determine the filters.
+  fetchWpJsonRequired('/work?per_page=100&orderby=date&order=desc&_embed=wp:featuredmedia', [] as Array<{ slug: string; tags: number[]; fimg_url?: string }>),
   getWpTags(),
 ]);
 const linkedIndustries = new Set(getWorkIndustries(
   tags as Array<{ id: number; slug: string; name: string }>, workPosts,
 ).map((industry) => industry.value));
 
+const published = new Set(workPosts.map((post) => post.slug));
+
+const groups: Array<{
+  industry: string;
+  label: string;
+  clients: Array<{ name: string; slug?: string }>;
+}> = [
+  {
+    industry: "ecommerce",
+    label: "Ecommerce",
+    clients: [
+      { name: "Deco TV" },
+      { name: "Revs Institute" },
+      { name: "Tilt Audio" },
+    ],
+  },
+  {
+    industry: "financial",
+    label: "Financial",
+    clients: [
+      { name: "Agent IQ" },
+      { name: "Chargeback Gurus" },
+    ],
+  },
+  {
+    industry: "food-beverage-health",
+    label: "Food, Beverage & Health",
+    clients: [
+      { name: "Capital Tacos" },
+      { name: "Croom Brewery", slug: "croom-brewery" },
+      { name: "Fitlife Foods" },
+      { name: "Good Time", slug: "good-time" },
+      { name: "Hart’s Meat Market", slug: "harts-meat-market" },
+      { name: "Herbert Sherbert", slug: "herbert-sherbert-deliciousness" },
+      { name: "Hilltop Market & Eatery", slug: "hilltop-market-eatery" },
+      { name: "HS&R Sales", slug: "hsr" },
+      { name: "Marker 48 Brewing", slug: "marker-48" },
+      { name: "Monin", slug: "monin" },
+      { name: "Mountaineer Coffee", slug: "mountaineer-coffee" },
+      { name: "Pemberton Ferry Market", slug: "pemberton-ferry" },
+      { name: "Spring Water Spirits", slug: "spring-water-spirits" },
+      { name: "Stillpoint Aromatics" },
+      { name: "Summerland Wine" },
+    ],
+  },
+  {
+    industry: "government",
+    label: "Government",
+    clients: [
+      { name: "ReliAscent" },
+      { name: "Technology Applications, Inc." },
+    ],
+  },
+  {
+    industry: "home-services",
+    label: "Home Services",
+    clients: [
+      { name: "JD Oates Drywall" },
+      { name: "Miller Tree Care" },
+      { name: "Paff Landscape" },
+    ],
+  },
+  {
+    industry: "industrial-safety",
+    label: "Industrial / Safety",
+    clients: [
+      { name: "Compliance Signs", slug: "compliance-signs-safework-insider-blog" },
+      { name: "HiVis Supply", slug: "hivis-supply" },
+      { name: "Martin Supply" },
+      { name: "Quad City Safety" },
+      { name: "Radians, Inc." },
+      { name: "RMI" },
+      { name: "The Blue Screw", slug: "the-blue-screw" },
+      { name: "US Labels", slug: "us-labels" },
+      { name: "Wiseway Supply" },
+    ],
+  },
+  {
+    industry: "legal",
+    label: "Legal",
+    clients: [
+      { name: "Lowman Law Firm", slug: "lowman-law-firm" },
+    ],
+  },
+  {
+    industry: "marketing-agencies",
+    label: "Marketing & Communications",
+    clients: [
+      { name: "Big Sea" },
+      { name: "ES Tech Group" },
+      { name: "KARV", slug: "karv" },
+      { name: "Nott Shots" },
+    ],
+  },
+  {
+    industry: "media",
+    label: "Media",
+    clients: [
+      { name: "NatureCoaster.com" },
+      { name: "Odd Life Studios" },
+      { name: "Root & Branch Films" },
+    ],
+  },
+  {
+    industry: "medical",
+    label: "Medical",
+    clients: [
+      { name: "A New Generation", slug: "a-new-generation" },
+      { name: "Citrus Gynecology" },
+      { name: "Florida Spine and Injury Center" },
+      { name: "Suncoast Obstetrics & Gynecology" },
+    ],
+  },
+  {
+    industry: "non-profit",
+    label: "Non-profit",
+    clients: [
+      { name: "Church in the Son" },
+      { name: "E3 Family Solutions" },
+      { name: "Gateway Bible Church" },
+      { name: "Grace World Outreach Church" },
+      { name: "Murray Family Foundation", slug: "murray-family-foundation" },
+      { name: "Seven Rivers Church" },
+    ],
+  },
+  {
+    industry: "real-estate-construction",
+    label: "Real Estate / Construction",
+    clients: [
+      { name: "Anclote Restoration" },
+      { name: "Blue Stone Construction", slug: "blue-stone-construction" },
+      { name: "Buckner Realty" },
+      { name: "Deals In Dirt", slug: "deals-in-dirt" },
+      { name: "G2D Architecture" },
+      { name: "Runion Custom Homes" },
+    ],
+  },
+  {
+    industry: "retail",
+    label: "Retail",
+    clients: [
+      { name: "Beverlin Hills Quality Goods", slug: "beverlin-hills-quality-goods" },
+      { name: "Skipper McRae Charters" },
+      { name: "Westover's Flowers" },
+    ],
+  },
+  {
+    industry: "security",
+    label: "Security",
+    clients: [
+      { name: "CDS Security" },
+      { name: "Chas D West" },
+      { name: "Surelight" },
+    ],
+  },
+  {
+    industry: "software-technology",
+    label: "Software / Technology",
+    clients: [
+      { name: "Appointedd" },
+      { name: "Computers Unlimited" },
+      { name: "Modern Campus" },
+      { name: "Reputation X" },
+    ],
+  },
+  {
+    industry: "staffing-recruiting",
+    label: "Staffing & Recruiting",
+    clients: [
+      { name: "Artisan Talent", slug: "artisan-talent" },
+    ],
+  },
+  {
+    industry: "venues-attractions",
+    label: "Venues & Attractions",
+    clients: [
+      { name: "Elev8 Fun", slug: "elev8-fun" },
+      { name: "Garden Gate Estate" },
+      { name: "Saxon Events" },
+      { name: "The Lodge at Smoky Cove", slug: "the-lodge-at-smoky-cove" },
+      { name: "Triple C Ranch" },
+      { name: "Whitehead Farms", slug: "whitehead-farms" },
+    ],
+  },
+];
+
+const directory = groups.map(({ industry, label, clients }) => ({
+  label,
+  filter: linkedIndustries.has(industry) ? `/work/?industry=${industry}` : undefined,
+  clients: clients.map(({ name, slug }) => ({
+    name,
+    url: slug && published.has(slug) ? `/work/${slug}/` : undefined,
+  })),
+}));
+
 const schema = buildCollectionPageSchema(
   'Kelp Client List',
   'A sample of organizations Kelp Creative Agency has worked with across multiple industries.',
-  buildItemList([
-    { name: 'Spring Water Spirits', url: '/work/spring-water-spirits/' },
-    { name: 'Deals In Dirt', url: '/work/deals-in-dirt/' },
-    { name: 'Hart’s Meat Market', url: '/work/harts-meat-market/' },
-    { name: 'Elev8 Fun', url: '/work/elev8-fun/' },
-    { name: 'Croom Brewery', url: '/work/croom-brewery/' },
-    { name: 'Beverlin Hills Quality Goods', url: '/work/beverlin-hills-quality-goods/' },
-    { name: 'Murray Family Foundation', url: '/work/murray-family-foundation/' },
-    { name: 'US Labels', url: '/work/' },
-    { name: 'Agent IQ', url: '/work/' },
-    { name: 'Capital Tacos', url: '/work/' },
-    { name: 'ReliAscent', url: '/work/' },
-    { name: 'Martin Supply', url: '/work/' },
-    { name: 'ES Tech Group', url: '/work/' },
-    { name: 'Odd Life Studios', url: '/work/' },
-    { name: 'Suncoast Obstetrics & Gynecology', url: '/work/' },
-    { name: 'Seven Rivers Church', url: '/work/' },
-    { name: 'Bluestone Construction', url: '/work/' },
-    { name: 'Mountaineer Coffee', url: '/work/' },
-    { name: 'CDS Security', url: '/work/' },
-    { name: 'Appointedd', url: '/work/' },
-    { name: 'Whitehead Farms', url: '/work/' },
-  ]),
+  buildItemList(directory.flatMap(({ clients }) => clients)),
 );
 ---
 
 <Layout title="Kelp Client List" description="From local shops to national brands, see who Kelp has helped with design, development, and marketing. Explore our clients across a wide range of industries." schema={schema}>
   <SimpleHero
-    title="A Sample of Who We've Helped"
-    description="From local businesses to national brands, we help organizations across industries bring their ideas to life through thoughtful design, development, and marketing. Here are a few of the teams we've had the pleasure of working with."
+    title="Our Clients"
+    description="From a hiring calculator for Artisan Talent to beer labels for Marker 48 Brewing, explore our work with clients across industries."
     mediaFront={clientsFront}
     mediaFrontWidth={320}
     mediaFrontHeight={480}
@@ -57,159 +231,43 @@ const schema = buildCollectionPageSchema(
     mediaBackHeight={407}
   />
   <div class="clients wrapper wrapper--narrow">
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("ecommerce") ? <a href="/work/?industry=ecommerce">Ecommerce</a> : <>Ecommerce</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>US Labels</li>
-        <li>Tilt Audio</li>
-        <li>Deco TV</li>
-        <li>Revs Institute</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("financial") ? <a href="/work/?industry=financial">Financial</a> : <>Financial</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Agent IQ</li>
-        <li>Chargeback Gurus</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("food-beverage-health") ? <a href="/work/?industry=food-beverage-health">Food, Beverage &amp; Health</a> : <>Food, Beverage &amp; Health</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Spring Water Spirits</li>
-        <li>Hart’s Meat Market</li>
-        <li>Croom Brewery</li>
-        <li>Capital Tacos</li>
-        <li>Fitlife Foods</li>
-        <li>HS&R Sales</li>
-        <li>Marker 48</li>
-        <li>Summerland Wine</li>
-        <li>Stillpoint Aromatics</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("government") ? <a href="/work/?industry=government">Government</a> : <>Government</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>ReliAscent</li>
-        <li>Technology Applications, Inc.</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("home-services") ? <a href="/work/?industry=home-services">Home Services</a> : <>Home Services</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Miller Tree Care</li>
-        <li>JD Oates Drywall</li>
-        <li>Paff Landscape</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("industrial-safety") ? <a href="/work/?industry=industrial-safety">Industrial / Safety</a> : <>Industrial / Safety</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Martin Supply</li>
-        <li>Radians, Inc.</li>
-        <li>RMI</li>
-        <li>Wiseway Supply</li>
-        <li>Quad City Safety</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("marketing-agencies") ? <a href="/work/?industry=marketing-agencies">Marketing Agencies</a> : <>Marketing Agencies</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>ES Tech Group</li>
-        <li>Nott Shots</li>
-        <li>Big Sea</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("media") ? <a href="/work/?industry=media">Media</a> : <>Media</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Odd Life Studios</li>
-        <li>Root & Branch Films</li>
-        <li>NatureCoaster.com</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("medical") ? <a href="/work/?industry=medical">Medical</a> : <>Medical</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Suncoast Obstetrics & Gynecology</li>
-        <li>Citrus Gynecology</li>
-        <li>Florida Spine and Injury Center</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("non-profit") ? <a href="/work/?industry=non-profit">Non-profit</a> : <>Non-profit</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Murray Family Foundation</li>
-        <li>Seven Rivers Church</li>
-        <li>Grace World Outreach Church</li>
-        <li>Gateway Bible Church</li>
-        <li>Church in the Son</li>
-        <li>A New Generation</li>
-        <li>E3 Family Solutions</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("real-estate-construction") ? <a href="/work/?industry=real-estate-construction">Real Estate / Construction</a> : <>Real Estate / Construction</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Deals In Dirt</li>
-        <li>Bluestone Construction</li>
-        <li>Buckner Realty</li>
-        <li>G2D Architecture</li>
-        <li>Runion Custom Homes</li>
-        <li>Anclote Restoration</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("retail") ? <a href="/work/?industry=retail">Retail</a> : <>Retail</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Beverlin Hills Quality Goods</li>
-        <li>Mountaineer Coffee</li>
-        <li>Herbert Sherbert</li>
-        <li>Skipper McRae Charters</li>
-        <li>Westover's Flowers</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("security") ? <a href="/work/?industry=security">Security</a> : <>Security</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>CDS Security</li>
-        <li>Chas D West</li>
-        <li>Surelight</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("software-technology") ? <a href="/work/?industry=software-technology">Software / Technology</a> : <>Software / Technology</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Appointedd</li>
-        <li>Artisan Talent</li>
-        <li>Reputation X</li>
-        <li>Computers Unlimited</li>
-        <li>Modern Campus</li>
-      </ul>
-    </div>
-    <div class="clients-group">
-      <h2 class="h5">{linkedIndustries.has("venues-attractions") ? <a href="/work/?industry=venues-attractions">Venues &amp; Attractions</a> : <>Venues &amp; Attractions</>}</h2>
-      <ul data-lg-reveal="fade" data-lg-reveal-stagger="0.15">
-        <li>Elev8 Fun</li>
-        <li>Whitehead Farms</li>
-        <li>Smoky Cove Lodge</li>
-        <li>Garden Gate Estate</li>
-        <li>Triple C Ranch</li>
-        <li>Saxon Events</li>
-      </ul>
-    </div>
+    {directory.map(({ label, filter, clients }) => (
+      <div class="clients-group">
+        <h2 class="h5">{filter ? <a href={filter}>{label}</a> : label}</h2>
+        <ul>
+          {clients.map(({ name, url }) => (
+            <li>{url ? <a href={url}>{name}</a> : name}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
 </Layout>
 
 <style lang="scss">
   .clients {
-    margin-top: 12rem;
+    margin-top: clamp(4rem, 10vw, 10rem);
     margin-bottom: 5rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem 3rem;
+    columns: 19rem 3;
+    column-gap: 3rem;
+
     &-group {
-      flex: 1 1 300px;
+      break-inside: avoid;
+      padding-bottom: 2.5rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    a {
+      text-underline-offset: 0.18em;
     }
   }
 </style>
